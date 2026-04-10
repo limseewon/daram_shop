@@ -1,0 +1,1851 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DARAM — 바지 전문 여성 쇼핑몰</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Noto+Sans+KR:wght@300;400;500&display=swap"
+      rel="stylesheet" />
+    <style>
+      :root {
+        --black: #111111;
+        --white: #fafafa;
+        --gray-100: #f4f4f4;
+        --gray-200: #e8e8e8;
+        --gray-400: #aaaaaa;
+        --gray-600: #666666;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--white);
+        color: var(--black);
+        font-family: "Noto Sans KR", sans-serif;
+        font-weight: 300;
+        overflow-x: hidden;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      button {
+        font-family: "Noto Sans KR", sans-serif;
+      }
+
+      /* ── ANNOUNCEMENT BAR ── */
+      .announce-bar {
+        background: var(--black);
+        color: var(--white);
+        text-align: center;
+        padding: 10px 20px;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+      }
+
+      /* ── HEADER ── */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--white);
+        border-bottom: 1px solid var(--gray-200);
+        transition: box-shadow 0.3s;
+      }
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 48px;
+        height: 64px;
+        position: relative;
+      }
+      .logo {
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        font-weight: 400;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--black);
+        flex-shrink: 0;
+      }
+      .header-nav {
+        display: flex;
+        gap: 32px;
+        align-items: center;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .header-nav a {
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        color: var(--gray-600);
+        transition: color 0.2s;
+        white-space: nowrap;
+      }
+      .header-nav a:hover,
+      .header-nav a.active {
+        color: var(--black);
+      }
+      .header-nav a.active {
+        border-bottom: 1px solid var(--black);
+        padding-bottom: 2px;
+      }
+      .header-icons {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+      .icon-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--black);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        padding: 4px;
+      }
+      .cart-badge {
+        position: absolute;
+        top: -4px;
+        right: -6px;
+        background: var(--black);
+        color: var(--white);
+        border-radius: 50%;
+        width: 15px;
+        height: 15px;
+        font-size: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 32px;
+        height: 32px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+      }
+      .hamburger span {
+        display: block;
+        width: 20px;
+        height: 1.5px;
+        background: var(--black);
+        transition: all 0.3s;
+      }
+      .hamburger.open span:nth-child(1) {
+        transform: translateY(6.5px) rotate(45deg);
+      }
+      .hamburger.open span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.open span:nth-child(3) {
+        transform: translateY(-6.5px) rotate(-45deg);
+      }
+
+      /* ── MOBILE MENU ── */
+      .mobile-menu {
+        position: fixed;
+        inset: 0;
+        background: var(--white);
+        z-index: 300;
+        display: flex;
+        flex-direction: column;
+        transform: translateX(-100%);
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .mobile-menu.open {
+        transform: translateX(0);
+      }
+      .mobile-menu-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        height: 56px;
+        border-bottom: 1px solid var(--gray-200);
+      }
+      .mobile-close {
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        color: var(--gray-600);
+        padding: 4px;
+        line-height: 1;
+      }
+      .mobile-nav {
+        flex: 1;
+        padding: 8px 0;
+        overflow-y: auto;
+      }
+      .mobile-nav a {
+        display: block;
+        padding: 16px 28px;
+        font-size: 19px;
+        font-family: "Playfair Display", serif;
+        color: var(--black);
+        border-bottom: 1px solid var(--gray-100);
+        transition: background 0.2s;
+      }
+      .mobile-nav a:hover {
+        background: var(--gray-100);
+      }
+      .mobile-menu-bottom {
+        padding: 24px 28px;
+        border-top: 1px solid var(--gray-200);
+        display: flex;
+        gap: 24px;
+      }
+      .mobile-menu-bottom a {
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        color: var(--gray-600);
+      }
+
+      /* ── HERO ── */
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: calc(100vh - 100px);
+      }
+      .hero-media {
+        position: relative;
+        overflow: hidden;
+        background: var(--gray-100);
+      }
+      .hero-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 8s ease;
+      }
+      .hero-media:hover img {
+        transform: scale(1.04);
+      }
+      .hero-label {
+        position: absolute;
+        top: 28px;
+        left: 28px;
+        background: var(--white);
+        padding: 6px 14px;
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+      .hero-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 60px 64px;
+      }
+      .hero-eyebrow {
+        font-size: 10px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gray-400);
+        margin-bottom: 20px;
+      }
+      .hero-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(44px, 5vw, 72px);
+        font-weight: 400;
+        line-height: 1.1;
+        color: var(--black);
+        margin-bottom: 20px;
+      }
+      .hero-title em {
+        font-style: italic;
+      }
+      .hero-sub {
+        font-size: 13px;
+        line-height: 1.9;
+        color: var(--gray-600);
+        max-width: 300px;
+        margin-bottom: 44px;
+      }
+      .hero-cta {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .btn-black {
+        background: var(--black);
+        color: var(--white);
+        border: none;
+        padding: 14px 34px;
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        cursor: pointer;
+        transition: opacity 0.2s;
+      }
+      .btn-black:hover {
+        opacity: 0.72;
+      }
+      .btn-line {
+        background: none;
+        border: 1px solid var(--black);
+        color: var(--black);
+        padding: 14px 34px;
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .btn-line:hover {
+        background: var(--black);
+        color: var(--white);
+      }
+
+      /* ── MARQUEE ── */
+      .marquee-wrap {
+        overflow: hidden;
+        border-top: 1px solid var(--gray-200);
+        border-bottom: 1px solid var(--gray-200);
+        padding: 13px 0;
+      }
+      .marquee {
+        display: flex;
+        animation: marquee 22s linear infinite;
+        white-space: nowrap;
+      }
+      .marquee span {
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gray-400);
+        padding: 0 28px;
+      }
+      .marquee .sep {
+        color: var(--black);
+        padding: 0 4px;
+      }
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ── SECTION COMMONS ── */
+      .section-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 36px;
+      }
+      .section-label {
+        font-size: 10px;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gray-400);
+        margin-bottom: 8px;
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(24px, 3vw, 36px);
+        font-weight: 400;
+        color: var(--black);
+      }
+      .see-all {
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        color: var(--gray-600);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition:
+          color 0.2s,
+          gap 0.2s;
+        white-space: nowrap;
+      }
+      .see-all::after {
+        content: "→";
+      }
+      .see-all:hover {
+        color: var(--black);
+        gap: 10px;
+      }
+
+      /* ── CATEGORIES ── */
+      .categories {
+        padding: 72px 48px;
+      }
+      .cat-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+      }
+      .cat-card {
+        cursor: pointer;
+      }
+      .cat-thumb {
+        overflow: hidden;
+        background: var(--gray-100);
+      }
+      .cat-thumb img {
+        width: 100%;
+        aspect-ratio: 2/3;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.55s ease;
+      }
+      .cat-card:hover .cat-thumb img {
+        transform: scale(1.06);
+      }
+      .cat-info {
+        padding: 12px 0 4px;
+      }
+      .cat-name {
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        color: var(--black);
+        margin-bottom: 3px;
+      }
+      .cat-count {
+        font-size: 11px;
+        color: var(--gray-400);
+      }
+
+      /* ── PRODUCTS ── */
+      .products-section {
+        padding: 0 48px 80px;
+      }
+      .filter-bar {
+        display: flex;
+        margin-bottom: 28px;
+        border-bottom: 1px solid var(--gray-200);
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .filter-bar::-webkit-scrollbar {
+        display: none;
+      }
+      .filter-tab {
+        flex-shrink: 0;
+        padding: 13px 22px;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        color: var(--gray-400);
+        background: none;
+        border: none;
+        border-bottom: 2px solid transparent;
+        cursor: pointer;
+        transition: color 0.2s;
+        margin-bottom: -1px;
+      }
+      .filter-tab.active {
+        color: var(--black);
+        border-bottom-color: var(--black);
+      }
+      .filter-tab:hover {
+        color: var(--black);
+      }
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px 14px;
+      }
+      .product-card {
+        cursor: pointer;
+      }
+      .product-thumb {
+        position: relative;
+        overflow: hidden;
+        background: var(--gray-100);
+        margin-bottom: 12px;
+      }
+      .product-thumb img {
+        width: 100%;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease;
+      }
+      .product-card:hover .product-thumb img {
+        transform: scale(1.04);
+      }
+      .product-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        padding: 4px 9px;
+        font-size: 9px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .badge-new {
+        background: var(--black);
+        color: var(--white);
+      }
+      .badge-best {
+        background: var(--white);
+        color: var(--black);
+        border: 1px solid var(--black);
+      }
+      .badge-sale {
+        background: #c0392b;
+        color: var(--white);
+      }
+      .like-btn {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 32px;
+        height: 32px;
+        background: var(--white);
+        border: none;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 14px;
+        opacity: 0;
+        transition:
+          opacity 0.25s,
+          transform 0.2s;
+      }
+      .product-card:hover .like-btn,
+      .like-btn.liked {
+        opacity: 1;
+      }
+      .like-btn:hover {
+        transform: scale(1.15);
+      }
+      .like-btn.liked {
+        color: #c0392b;
+      }
+      .quick-add {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(17, 17, 17, 0.88);
+        color: var(--white);
+        border: none;
+        padding: 11px;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        cursor: pointer;
+        transform: translateY(100%);
+        transition: transform 0.28s ease;
+      }
+      .product-card:hover .quick-add {
+        transform: translateY(0);
+      }
+      .product-name {
+        font-size: 13px;
+        color: var(--black);
+        margin-bottom: 7px;
+        line-height: 1.4;
+      }
+      .product-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .product-price {
+        display: flex;
+        gap: 7px;
+        align-items: baseline;
+      }
+      .price-now {
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .price-was {
+        font-size: 11px;
+        color: var(--gray-400);
+        text-decoration: line-through;
+      }
+      .price-off {
+        font-size: 11px;
+        color: #c0392b;
+      }
+      .color-swatches {
+        display: flex;
+        gap: 4px;
+      }
+      .swatch {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .swatch:hover {
+        transform: scale(1.4);
+      }
+
+      /* ── FULL BANNER ── */
+      .full-banner {
+        position: relative;
+        height: 460px;
+        overflow: hidden;
+      }
+      .full-banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        filter: brightness(0.68);
+        transition: transform 8s ease;
+      }
+      .full-banner:hover img {
+        transform: scale(1.03);
+      }
+      .banner-text {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+      .banner-eyebrow {
+        font-size: 10px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: rgba(250, 250, 250, 0.6);
+        margin-bottom: 14px;
+      }
+      .banner-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(34px, 5vw, 64px);
+        font-weight: 400;
+        color: var(--white);
+        line-height: 1.1;
+        margin-bottom: 30px;
+      }
+      .btn-white {
+        background: var(--white);
+        color: var(--black);
+        border: none;
+        padding: 13px 38px;
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        cursor: pointer;
+        transition: opacity 0.2s;
+      }
+      .btn-white:hover {
+        opacity: 0.85;
+      }
+
+      /* ── FEATURES ── */
+      .features {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-top: 1px solid var(--gray-200);
+        border-bottom: 1px solid var(--gray-200);
+      }
+      .feature {
+        padding: 32px 28px;
+        border-right: 1px solid var(--gray-200);
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .feature:last-child {
+        border-right: none;
+      }
+      .feature-icon {
+        font-size: 20px;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .feature-title {
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        margin-bottom: 5px;
+      }
+      .feature-desc {
+        font-size: 11px;
+        color: var(--gray-600);
+        line-height: 1.7;
+      }
+
+      /* ── STYLE GUIDE ── */
+      .style-guide {
+        padding: 72px 48px;
+        background: var(--gray-100);
+      }
+      .style-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+        margin-top: 36px;
+      }
+      .style-item {
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .style-item img {
+        width: 100%;
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        display: block;
+        filter: brightness(0.93);
+        transition:
+          transform 0.5s,
+          filter 0.5s;
+      }
+      .style-item:hover img {
+        transform: scale(1.05);
+        filter: brightness(0.75);
+      }
+      .style-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 22px;
+        background: linear-gradient(
+          to top,
+          rgba(17, 17, 17, 0.6) 0%,
+          transparent 55%
+        );
+      }
+      .style-tag {
+        font-size: 9px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgba(250, 250, 250, 0.6);
+        margin-bottom: 5px;
+      }
+      .style-name {
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        color: var(--white);
+      }
+
+      /* ── REVIEWS ── */
+      .reviews {
+        padding: 72px 48px;
+      }
+      .review-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 36px;
+      }
+      .review-card {
+        border: 1px solid var(--gray-200);
+        padding: 26px;
+      }
+      .review-stars {
+        font-size: 12px;
+        margin-bottom: 12px;
+        color: #b8965a;
+        letter-spacing: 2px;
+      }
+      .review-text {
+        font-size: 13px;
+        line-height: 1.85;
+        color: var(--gray-600);
+        margin-bottom: 16px;
+      }
+      .review-author {
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        color: var(--black);
+      }
+      .review-date {
+        font-size: 10px;
+        color: var(--gray-400);
+        margin-top: 3px;
+      }
+
+      /* ── NEWSLETTER ── */
+      .newsletter {
+        background: var(--black);
+        padding: 68px 48px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 56px;
+        align-items: center;
+      }
+      .nl-eyebrow {
+        font-size: 10px;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gray-400);
+        margin-bottom: 10px;
+      }
+      .nl-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(26px, 3vw, 38px);
+        font-weight: 400;
+        color: var(--white);
+        line-height: 1.2;
+      }
+      .nl-desc {
+        font-size: 12px;
+        color: var(--gray-400);
+        margin-top: 10px;
+        line-height: 1.7;
+      }
+      .nl-form {
+        display: flex;
+      }
+      .nl-form input {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-right: none;
+        padding: 14px 18px;
+        color: var(--white);
+        font-family: "Noto Sans KR", sans-serif;
+        font-size: 13px;
+        outline: none;
+      }
+      .nl-form input::placeholder {
+        color: rgba(255, 255, 255, 0.28);
+      }
+      .nl-form input:focus {
+        border-color: rgba(255, 255, 255, 0.38);
+      }
+      .nl-form button {
+        background: var(--white);
+        color: var(--black);
+        border: none;
+        padding: 14px 26px;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: opacity 0.2s;
+      }
+      .nl-form button:hover {
+        opacity: 0.85;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        border-top: 1px solid var(--gray-200);
+        padding: 56px 48px 30px;
+      }
+      .footer-top {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 48px;
+        padding-bottom: 44px;
+        border-bottom: 1px solid var(--gray-200);
+        margin-bottom: 26px;
+      }
+      .footer-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 19px;
+        letter-spacing: 0.2em;
+        margin-bottom: 12px;
+        display: block;
+      }
+      .footer-about {
+        font-size: 12px;
+        line-height: 1.85;
+        color: var(--gray-600);
+        max-width: 210px;
+        margin-bottom: 18px;
+      }
+      .social-row {
+        display: flex;
+        gap: 10px;
+      }
+      .social-btn {
+        width: 32px;
+        height: 32px;
+        border: 1px solid var(--gray-200);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        color: var(--gray-600);
+        cursor: pointer;
+        background: none;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+      }
+      .social-btn:hover {
+        border-color: var(--black);
+        color: var(--black);
+      }
+      .footer-col-title {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--black);
+        margin-bottom: 16px;
+        font-weight: 500;
+      }
+      .footer-col ul {
+        list-style: none;
+      }
+      .footer-col ul li {
+        margin-bottom: 10px;
+      }
+      .footer-col ul li a {
+        font-size: 12px;
+        color: var(--gray-600);
+        transition: color 0.2s;
+      }
+      .footer-col ul li a:hover {
+        color: var(--black);
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .footer-copy {
+        font-size: 11px;
+        color: var(--gray-400);
+      }
+      .footer-links {
+        display: flex;
+        gap: 18px;
+      }
+      .footer-links a {
+        font-size: 11px;
+        color: var(--gray-400);
+        transition: color 0.2s;
+      }
+      .footer-links a:hover {
+        color: var(--black);
+      }
+
+      /* ── REVEAL ── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.65s ease,
+          transform 0.65s ease;
+      }
+      .reveal.on {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .rd1 {
+        transition-delay: 0.07s;
+      }
+      .rd2 {
+        transition-delay: 0.14s;
+      }
+      .rd3 {
+        transition-delay: 0.21s;
+      }
+      .rd4 {
+        transition-delay: 0.28s;
+      }
+      .rd5 {
+        transition-delay: 0.35s;
+      }
+
+      /* ── TABLET ── */
+      @media (max-width: 1024px) {
+        .header-inner {
+          padding: 0 28px;
+        }
+        .header-nav {
+          gap: 20px;
+        }
+        .header-nav a {
+          font-size: 11px;
+        }
+        .hero-content {
+          padding: 48px 40px;
+        }
+        .categories,
+        .products-section,
+        .style-guide,
+        .reviews {
+          padding-left: 28px;
+          padding-right: 28px;
+        }
+        .newsletter {
+          padding: 56px 28px;
+          gap: 36px;
+        }
+        footer {
+          padding: 48px 28px 26px;
+        }
+        .product-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .features {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .feature:nth-child(2) {
+          border-right: none;
+        }
+        .feature:nth-child(3),
+        .feature:nth-child(4) {
+          border-top: 1px solid var(--gray-200);
+        }
+        .feature:nth-child(4) {
+          border-right: none;
+        }
+        .review-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      /* ── MOBILE ── */
+      @media (max-width: 768px) {
+        .announce-bar {
+          font-size: 10px;
+          padding: 9px 16px;
+        }
+        .header-inner {
+          padding: 0 20px;
+          height: 56px;
+        }
+        .header-nav {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .desktop-only {
+          display: none !important;
+        }
+
+        /* hero */
+        .hero {
+          grid-template-columns: 1fr;
+          min-height: auto;
+        }
+        .hero-media {
+          height: 58vw;
+          min-height: 220px;
+        }
+        .hero-content {
+          padding: 36px 24px 48px;
+        }
+        .hero-title {
+          font-size: clamp(36px, 9vw, 54px);
+        }
+        .hero-sub {
+          font-size: 13px;
+          margin-bottom: 32px;
+          max-width: 100%;
+        }
+
+        /* categories */
+        .categories {
+          padding: 52px 20px;
+        }
+        .cat-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 8px;
+        }
+
+        /* products */
+        .products-section {
+          padding: 0 20px 60px;
+        }
+        .product-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px 10px;
+        }
+        .quick-add {
+          transform: translateY(0);
+          font-size: 10px;
+          padding: 10px;
+        }
+        .like-btn {
+          opacity: 1;
+        }
+
+        /* full banner */
+        .full-banner {
+          height: 290px;
+        }
+        .banner-title {
+          font-size: clamp(28px, 7vw, 44px);
+        }
+
+        /* features */
+        .features {
+          grid-template-columns: 1fr 1fr;
+        }
+        .feature {
+          padding: 22px 18px;
+          gap: 11px;
+        }
+        .feature:nth-child(2) {
+          border-right: none;
+        }
+        .feature:nth-child(3),
+        .feature:nth-child(4) {
+          border-top: 1px solid var(--gray-200);
+        }
+        .feature:nth-child(4) {
+          border-right: none;
+        }
+
+        /* style guide */
+        .style-guide {
+          padding: 52px 20px;
+        }
+        .style-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .style-item:last-child {
+          display: none;
+        }
+
+        /* reviews */
+        .reviews {
+          padding: 52px 20px;
+        }
+        .review-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        /* newsletter */
+        .newsletter {
+          grid-template-columns: 1fr;
+          padding: 48px 20px;
+          gap: 24px;
+        }
+        .nl-form {
+          flex-direction: column;
+        }
+        .nl-form input {
+          border-right: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        /* footer */
+        footer {
+          padding: 44px 20px 22px;
+        }
+        .footer-top {
+          grid-template-columns: 1fr 1fr;
+          gap: 28px;
+        }
+        .footer-brand {
+          grid-column: 1 / 3;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+      }
+
+      /* ── SMALL ── */
+      @media (max-width: 480px) {
+        .cat-grid {
+          gap: 6px;
+        }
+        .cat-count {
+          display: none;
+        }
+        .product-grid {
+          gap: 12px 8px;
+        }
+        .filter-tab {
+          padding: 10px 11px;
+          font-size: 10px;
+        }
+        .style-grid {
+          grid-template-columns: 1fr;
+        }
+        .style-item:last-child {
+          display: block;
+        }
+        .footer-top {
+          grid-template-columns: 1fr;
+        }
+        .footer-brand {
+          grid-column: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 모바일 메뉴 -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu-top">
+        <span class="logo">Daram</span>
+        <button class="mobile-close" id="mobileClose">✕</button>
+      </div>
+      <nav class="mobile-nav">
+        <a href="#">전체 바지</a>
+        <a href="#">슬랙스</a>
+        <a href="#">데님 · 청바지</a>
+        <a href="#">와이드팬츠</a>
+        <a href="#">조거팬츠</a>
+        <a href="#">레깅스</a>
+        <a href="#">트레이닝</a>
+        <a href="#">세일</a>
+      </nav>
+      <div class="mobile-menu-bottom">
+        <a href="#">로그인</a>
+        <a href="#">회원가입</a>
+        <a href="#">고객센터</a>
+      </div>
+    </div>
+
+    <!-- ANNOUNCEMENT -->
+    <div class="announce-bar">
+      봄 신상 입고 완료 &nbsp;·&nbsp; 5만원 이상 무료배송 &nbsp;·&nbsp; 신규
+      가입 시 10% 쿠폰 증정
+    </div>
+
+    <!-- HEADER -->
+    <header id="header">
+      <div class="header-inner">
+        <a href="#" class="logo">Daram</a>
+        <nav class="header-nav">
+          <a href="#" class="active">전체 바지</a>
+          <a href="#">슬랙스</a>
+          <a href="#">데님 · 청바지</a>
+          <a href="#">와이드팬츠</a>
+          <a href="#">조거팬츠</a>
+          <a href="#">레깅스</a>
+          <a href="#">세일</a>
+        </nav>
+        <div class="header-icons">
+          <button class="icon-btn desktop-only" title="검색">
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+          </button>
+          <button class="icon-btn desktop-only" title="위시리스트">
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              viewBox="0 0 24 24">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+          </button>
+          <button class="icon-btn desktop-only" title="마이페이지">
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              viewBox="0 0 24 24">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </button>
+          <button class="icon-btn" title="장바구니">
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              viewBox="0 0 24 24">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="cart-badge">2</span>
+          </button>
+          <button class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-media">
+        <img
+          src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1000&q=85"
+          alt="hero" />
+        <div class="hero-label">2025 SS</div>
+      </div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Daram Collection</p>
+        <h1 class="hero-title">완벽한<br />핏의<br /><em>바지</em></h1>
+        <p class="hero-sub">
+          슬랙스부터 데님까지. 체형에 맞는 바지를 찾아드립니다. 국내 생산,
+          합리적인 가격.
+        </p>
+        <div class="hero-cta">
+          <button class="btn-black">신상품 보기</button>
+          <button class="btn-line">전체 카테고리</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrap">
+      <div class="marquee">
+        <span>Slim Fit Slacks</span><span class="sep">·</span
+        ><span>Wide Pants</span><span class="sep">·</span
+        ><span>Denim & Jeans</span><span class="sep">·</span
+        ><span>Jogger Pants</span><span class="sep">·</span><span>Leggings</span
+        ><span class="sep">·</span><span>국내 생산 직배송</span
+        ><span class="sep">·</span><span>무료배송 5만원↑</span
+        ><span class="sep">·</span> <span>Slim Fit Slacks</span
+        ><span class="sep">·</span><span>Wide Pants</span
+        ><span class="sep">·</span><span>Denim & Jeans</span
+        ><span class="sep">·</span><span>Jogger Pants</span
+        ><span class="sep">·</span><span>Leggings</span
+        ><span class="sep">·</span><span>국내 생산 직배송</span
+        ><span class="sep">·</span><span>무료배송 5만원↑</span
+        ><span class="sep">·</span>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <section class="categories">
+      <div class="section-top reveal">
+        <div>
+          <p class="section-label">Shop by Category</p>
+          <h2 class="section-title">카테고리</h2>
+        </div>
+        <a href="#" class="see-all">전체 보기</a>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card reveal rd1">
+          <div class="cat-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1594938298603-c8148c4b4b4a?w=400&q=80"
+              alt="슬랙스" />
+          </div>
+          <div class="cat-info">
+            <div class="cat-name">슬랙스</div>
+            <div class="cat-count">48개</div>
+          </div>
+        </div>
+        <div class="cat-card reveal rd2">
+          <div class="cat-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400&q=80"
+              alt="데님" />
+          </div>
+          <div class="cat-info">
+            <div class="cat-name">데님 · 청바지</div>
+            <div class="cat-count">62개</div>
+          </div>
+        </div>
+        <div class="cat-card reveal rd3">
+          <div class="cat-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&q=80"
+              alt="와이드" />
+          </div>
+          <div class="cat-info">
+            <div class="cat-name">와이드팬츠</div>
+            <div class="cat-count">35개</div>
+          </div>
+        </div>
+        <div class="cat-card reveal rd4">
+          <div class="cat-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=400&q=80"
+              alt="조거" />
+          </div>
+          <div class="cat-info">
+            <div class="cat-name">조거팬츠</div>
+            <div class="cat-count">27개</div>
+          </div>
+        </div>
+        <div class="cat-card reveal rd5">
+          <div class="cat-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=400&q=80"
+              alt="레깅스" />
+          </div>
+          <div class="cat-info">
+            <div class="cat-name">레깅스</div>
+            <div class="cat-count">19개</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="products-section">
+      <div class="filter-bar reveal">
+        <button class="filter-tab active">신상품</button>
+        <button class="filter-tab">베스트</button>
+        <button class="filter-tab">슬랙스</button>
+        <button class="filter-tab">데님</button>
+        <button class="filter-tab">와이드</button>
+        <button class="filter-tab">세일</button>
+      </div>
+      <div class="product-grid">
+        <div class="product-card reveal rd1">
+          <div class="product-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1594938298603-c8148c4b4b4a?w=500&q=80"
+              alt="슬랙스" /><span class="product-badge badge-new">New</span
+            ><button class="like-btn">♡</button
+            ><button class="quick-add">빠른 담기</button>
+          </div>
+          <div class="product-name">슬림핏 울 슬랙스</div>
+          <div class="product-meta">
+            <div class="product-price">
+              <span class="price-now">58,000원</span>
+            </div>
+            <div class="color-swatches">
+              <div class="swatch" style="background: #111"></div>
+              <div class="swatch" style="background: #888"></div>
+              <div class="swatch" style="background: #e8ddd0"></div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card reveal rd2">
+          <div class="product-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&q=80"
+              alt="데님" /><span class="product-badge badge-best">Best</span
+            ><button class="like-btn">♡</button
+            ><button class="quick-add">빠른 담기</button>
+          </div>
+          <div class="product-name">스트레이트 워싱 데님</div>
+          <div class="product-meta">
+            <div class="product-price">
+              <span class="price-now">49,000원</span
+              ><span class="price-was">65,000원</span
+              ><span class="price-off">-25%</span>
+            </div>
+            <div class="color-swatches">
+              <div class="swatch" style="background: #4a6fa5"></div>
+              <div class="swatch" style="background: #111"></div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card reveal rd3">
+          <div class="product-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&q=80"
+              alt="와이드" /><span class="product-badge badge-new">New</span
+            ><button class="like-btn">♡</button
+            ><button class="quick-add">빠른 담기</button>
+          </div>
+          <div class="product-name">린넨 와이드 팬츠</div>
+          <div class="product-meta">
+            <div class="product-price">
+              <span class="price-now">52,000원</span>
+            </div>
+            <div class="color-swatches">
+              <div
+                class="swatch"
+                style="background: #f5f0e8; border-color: #ddd"></div>
+              <div class="swatch" style="background: #8a9e8c"></div>
+              <div class="swatch" style="background: #111"></div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card reveal rd4">
+          <div class="product-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=500&q=80"
+              alt="조거" /><span class="product-badge badge-sale">Sale</span
+            ><button class="like-btn">♡</button
+            ><button class="quick-add">빠른 담기</button>
+          </div>
+          <div class="product-name">코튼 조거 팬츠</div>
+          <div class="product-meta">
+            <div class="product-price">
+              <span class="price-now">35,000원</span
+              ><span class="price-was">48,000원</span
+              ><span class="price-off">-27%</span>
+            </div>
+            <div class="color-swatches">
+              <div class="swatch" style="background: #c4b5a5"></div>
+              <div class="swatch" style="background: #444"></div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card reveal rd1">
+          <div class="product-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=500&q=80"
+              alt="레깅스" /><span class="product-badge badge-best">Best</span
+            ><button class="like-btn">♡</button
+            ><button class="quick-add">빠른 담기</button>
+          </div>
+          <div class="product-name">하이웨이스트 압박 레깅스</div>
+          <div class="product-meta">
+            <div class="product-price">
+              <span class="price-now">29,000원</span>
+            </div>
+            <div class="color-swatches">
+              <div class="swatch" style="background: #111"></div>
+              <div class="swatch" style="background: #4a4a6a"></div>
+              <div class="swatch" style="background: #6b4c3b"></div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card reveal rd2">
+          <div class="product-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?w=500&q=80"
+              alt="치노" /><span class="product-badge badge-new">New</span
+            ><button class="like-btn">♡</button
+            ><button class="quick-add">빠른 담기</button>
+          </div>
+          <div class="product-name">테이퍼드 치노 팬츠</div>
+          <div class="product-meta">
+            <div class="product-price">
+              <span class="price-now">46,000원</span>
+            </div>
+            <div class="color-swatches">
+              <div class="swatch" style="background: #c4a882"></div>
+              <div class="swatch" style="background: #8a9e8c"></div>
+              <div class="swatch" style="background: #111"></div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card reveal rd3">
+          <div class="product-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=500&q=80"
+              alt="크롭" /><span class="product-badge badge-new">New</span
+            ><button class="like-btn">♡</button
+            ><button class="quick-add">빠른 담기</button>
+          </div>
+          <div class="product-name">크롭 와이드 트라우저</div>
+          <div class="product-meta">
+            <div class="product-price">
+              <span class="price-now">54,000원</span>
+            </div>
+            <div class="color-swatches">
+              <div
+                class="swatch"
+                style="background: #fafafa; border-color: #ddd"></div>
+              <div class="swatch" style="background: #111"></div>
+            </div>
+          </div>
+        </div>
+        <div class="product-card reveal rd4">
+          <div class="product-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500&q=80"
+              alt="부츠컷" /><span class="product-badge badge-sale">Sale</span
+            ><button class="like-btn">♡</button
+            ><button class="quick-add">빠른 담기</button>
+          </div>
+          <div class="product-name">부츠컷 데님 팬츠</div>
+          <div class="product-meta">
+            <div class="product-price">
+              <span class="price-now">39,000원</span
+              ><span class="price-was">55,000원</span
+              ><span class="price-off">-29%</span>
+            </div>
+            <div class="color-swatches">
+              <div class="swatch" style="background: #4a6fa5"></div>
+              <div class="swatch" style="background: #222"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL BANNER -->
+    <div class="full-banner">
+      <img
+        src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1400&q=85"
+        alt="sale banner" />
+      <div class="banner-text">
+        <p class="banner-eyebrow">Limited Offer</p>
+        <h2 class="banner-title">시즌 오프 세일<br />최대 40% 할인</h2>
+        <button class="btn-white">세일 상품 보기</button>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">📦</div>
+        <div>
+          <div class="feature-title">5만원 이상 무료배송</div>
+          <div class="feature-desc">전국 무료배송. 제주·도서 지역 예외.</div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔄</div>
+        <div>
+          <div class="feature-title">30일 무료 반품</div>
+          <div class="feature-desc">수령 후 30일 이내 미착용 무료 반품.</div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">✂️</div>
+        <div>
+          <div class="feature-title">국내 직접 생산</div>
+          <div class="feature-desc">국내 공장 직생산. 품질 보증서 제공.</div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">💬</div>
+        <div>
+          <div class="feature-title">1:1 스타일 상담</div>
+          <div class="feature-desc">카카오톡으로 체형 맞춤 추천.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STYLE GUIDE -->
+    <section class="style-guide">
+      <div class="section-top reveal">
+        <div>
+          <p class="section-label">How to Style</p>
+          <h2 class="section-title">스타일 가이드</h2>
+        </div>
+        <a href="#" class="see-all">더 보기</a>
+      </div>
+      <div class="style-grid">
+        <div class="style-item reveal rd1">
+          <img
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80"
+            alt="미니멀" />
+          <div class="style-overlay">
+            <div class="style-tag">Minimal Look</div>
+            <div class="style-name">슬랙스 미니멀</div>
+          </div>
+        </div>
+        <div class="style-item reveal rd2">
+          <img
+            src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=600&q=80"
+            alt="캐주얼" />
+          <div class="style-overlay">
+            <div class="style-tag">Casual Look</div>
+            <div class="style-name">와이드 캐주얼</div>
+          </div>
+        </div>
+        <div class="style-item reveal rd3">
+          <img
+            src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=600&q=80"
+            alt="시크" />
+          <div class="style-overlay">
+            <div class="style-tag">Chic Look</div>
+            <div class="style-name">데님 시크</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews">
+      <div class="section-top reveal">
+        <div>
+          <p class="section-label">Customer Reviews</p>
+          <h2 class="section-title">고객 후기</h2>
+        </div>
+        <a href="#" class="see-all">전체 후기</a>
+      </div>
+      <div class="review-grid">
+        <div class="review-card reveal rd1">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            슬랙스 핏이 정말 예뻐요. 허리는 여유있고 다리 라인이 살아있어서 매일
+            입게 되는 아이템이에요.
+          </p>
+          <div class="review-author">김지은 님 · 슬림핏 울 슬랙스 S</div>
+          <div class="review-date">2025.03.12</div>
+        </div>
+        <div class="review-card reveal rd2">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            와이드팬츠 색감이 사진이랑 똑같아요. 린넨 소재라 봄여름에 시원하고
+            가벼워서 좋아요.
+          </p>
+          <div class="review-author">박수현 님 · 린넨 와이드 팬츠 M</div>
+          <div class="review-date">2025.03.08</div>
+        </div>
+        <div class="review-card reveal rd3">
+          <div class="review-stars">★★★★☆</div>
+          <p class="review-text">
+            데님 퀄리티 대비 가격이 너무 좋아요. 워싱 처리가 자연스럽고
+            스트레이트 핏이라 코디하기 좋습니다.
+          </p>
+          <div class="review-author">이하늘 님 · 스트레이트 워싱 데님 M</div>
+          <div class="review-date">2025.02.28</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <div class="newsletter">
+      <div class="reveal">
+        <p class="nl-eyebrow">Newsletter</p>
+        <h3 class="nl-title">신상품 알림을<br />가장 먼저 받으세요</h3>
+        <p class="nl-desc">구독 시 첫 주문 5% 추가 할인 쿠폰을 드립니다.</p>
+      </div>
+      <div class="reveal rd2">
+        <div class="nl-form">
+          <input type="email" placeholder="이메일 주소 입력" /><button>
+            구독하기
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-logo">Daram</span>
+          <p class="footer-about">
+            바지 하나로 완성되는 스타일. 다람은 여성 바지 전문 브랜드로 합리적인
+            가격과 국내 품질을 추구합니다.
+          </p>
+          <div class="social-row">
+            <button class="social-btn">𝕀</button
+            ><button class="social-btn">𝕂</button
+            ><button class="social-btn">𝕐</button
+            ><button class="social-btn">𝔽</button>
+          </div>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">카테고리</p>
+          <ul>
+            <li><a href="#">슬랙스</a></li>
+            <li><a href="#">데님 · 청바지</a></li>
+            <li><a href="#">와이드팬츠</a></li>
+            <li><a href="#">조거팬츠</a></li>
+            <li><a href="#">레깅스</a></li>
+            <li><a href="#">트레이닝</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">고객지원</p>
+          <ul>
+            <li><a href="#">공지사항</a></li>
+            <li><a href="#">자주 묻는 질문</a></li>
+            <li><a href="#">1:1 문의</a></li>
+            <li><a href="#">교환 · 반품</a></li>
+            <li><a href="#">배송 조회</a></li>
+            <li><a href="#">사이즈 가이드</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">브랜드</p>
+          <ul>
+            <li><a href="#">브랜드 소개</a></li>
+            <li><a href="#">지속가능성</a></li>
+            <li><a href="#">입점 문의</a></li>
+            <li><a href="#">채용 공고</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Daram. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">이용약관</a><a href="#">개인정보처리방침</a
+          ><a href="#">사업자정보</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // 햄버거 메뉴
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const mobileClose = document.getElementById("mobileClose");
+
+      function openMenu() {
+        hamburger.classList.add("open");
+        mobileMenu.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeMenu() {
+        hamburger.classList.remove("open");
+        mobileMenu.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      hamburger.addEventListener("click", () =>
+        mobileMenu.classList.contains("open") ? closeMenu() : openMenu(),
+      );
+      mobileClose.addEventListener("click", closeMenu);
+      document
+        .querySelectorAll(".mobile-nav a")
+        .forEach((a) => a.addEventListener("click", closeMenu));
+
+      // 필터 탭
+      document.querySelectorAll(".filter-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document
+            .querySelectorAll(".filter-tab")
+            .forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+        });
+      });
+
+      // 위시리스트
+      document.querySelectorAll(".like-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          btn.classList.toggle("liked");
+          btn.textContent = btn.classList.contains("liked") ? "♥" : "♡";
+        });
+      });
+
+      // 스크롤 reveal
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("on");
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      // 헤더 스크롤
+      window.addEventListener(
+        "scroll",
+        () => {
+          document.getElementById("header").style.boxShadow =
+            window.scrollY > 20 ? "0 1px 14px rgba(0,0,0,0.07)" : "none";
+        },
+        { passive: true },
+      );
+    </script>
+  </body>
+</html>
