@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>회원가입 | DARAM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="common.css" />
+    <style>
+      .join-wrap {
+        min-height: calc(100vh - 130px);
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 40px var(--pad-x) 80px;
+      }
+      .join-box {
+        width: 100%;
+        max-width: 520px;
+      }
+
+      /* Steps */
+      .steps {
+        display: flex;
+        align-items: center;
+        margin-bottom: 36px;
+      }
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .step-circle {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 900;
+        flex-shrink: 0;
+        background: var(--border2);
+        color: var(--ink3);
+        transition: all 0.3s;
+      }
+      .step.active .step-circle {
+        background: var(--mint);
+        color: #fff;
+      }
+      .step.done .step-circle {
+        background: var(--ink);
+        color: #fff;
+      }
+      .step-label {
+        color: var(--ink3);
+      }
+      .step.active .step-label {
+        color: var(--ink);
+      }
+      .step-line {
+        flex: 1;
+        height: 2px;
+        background: var(--border2);
+        margin: 0 12px;
+      }
+      .step-line.done {
+        background: var(--mint);
+      }
+
+      .join-title {
+        font-size: 22px;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        margin-bottom: 6px;
+      }
+      .join-subtitle {
+        font-size: 13px;
+        color: var(--ink3);
+        margin-bottom: 28px;
+      }
+
+      /* Terms */
+      .terms-box {
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 20px;
+        margin-bottom: 24px;
+      }
+      .terms-all {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border2);
+        margin-bottom: 14px;
+        cursor: pointer;
+      }
+      .terms-all span {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .terms-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .terms-item:last-child {
+        margin-bottom: 0;
+      }
+      .terms-item span {
+        font-size: 13px;
+        color: var(--ink2);
+        flex: 1;
+      }
+      .terms-item a {
+        font-size: 12px;
+        color: var(--mint-dk);
+        flex-shrink: 0;
+      }
+      .req-tag {
+        font-size: 10px;
+        color: var(--coral);
+        font-weight: 700;
+        margin-left: 4px;
+      }
+      .opt-tag {
+        font-size: 10px;
+        color: var(--ink3);
+        margin-left: 4px;
+      }
+      input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--mint);
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      /* Welcome card */
+      .welcome-card {
+        background: linear-gradient(
+          135deg,
+          var(--mint-lt) 0%,
+          var(--sky-lt) 100%
+        );
+        border-radius: var(--radius-xl);
+        padding: 32px;
+        text-align: center;
+        margin-bottom: 28px;
+      }
+      .welcome-icon {
+        font-size: 48px;
+        margin-bottom: 12px;
+      }
+      .welcome-title {
+        font-size: 22px;
+        font-weight: 900;
+        color: var(--ink);
+        margin-bottom: 8px;
+      }
+      .welcome-desc {
+        font-size: 13px;
+        color: var(--ink2);
+        line-height: 1.7;
+      }
+      .welcome-coupon {
+        display: inline-block;
+        margin-top: 16px;
+        background: var(--yellow);
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 900;
+        padding: 10px 24px;
+        border-radius: 100px;
+        letter-spacing: 0.02em;
+      }
+
+      /* Buttons */
+      .btn-join {
+        width: 100%;
+        height: 52px;
+        border: none;
+        border-radius: var(--radius-sm);
+        background: var(--mint);
+        color: #fff;
+        font-size: 16px;
+        font-weight: 700;
+        box-shadow: 0 4px 14px rgba(38, 201, 160, 0.3);
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+        margin-bottom: 12px;
+      }
+      .btn-join:hover {
+        background: var(--mint-dk);
+        transform: translateY(-1px);
+      }
+
+      /* Step panels */
+      .step-panel {
+        display: none;
+      }
+      .step-panel.active {
+        display: block;
+      }
+
+      /* Form */
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .input-with-btn {
+        display: flex;
+        gap: 8px;
+      }
+      .input-with-btn .form-input {
+        flex: 1;
+      }
+      .verify-btn {
+        height: 48px;
+        padding: 0 16px;
+        flex-shrink: 0;
+        background: var(--ink);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-sm);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.2s;
+      }
+      .verify-btn:hover {
+        background: var(--ink2);
+      }
+      .pw-strength {
+        margin-top: 6px;
+      }
+      .pw-strength-bar {
+        height: 4px;
+        background: var(--border2);
+        border-radius: 2px;
+        overflow: hidden;
+        margin-bottom: 4px;
+      }
+      .pw-strength-fill {
+        height: 100%;
+        border-radius: 2px;
+        transition:
+          width 0.3s,
+          background 0.3s;
+      }
+      .pw-strength-text {
+        font-size: 11px;
+        color: var(--ink3);
+      }
+
+      .agree-bottom {
+        font-size: 13px;
+        color: var(--ink3);
+        text-align: center;
+        margin-top: 8px;
+      }
+      .agree-bottom a {
+        color: var(--mint-dk);
+      }
+
+      @media (max-width: 480px) {
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .join-wrap {
+          padding: 28px 18px 60px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ann-bar">
+      <div class="ann-track">
+        <div class="ann-item">
+          <div class="ann-dot y"></div>
+          <span>🎁 신규 가입 시 10% 할인 쿠폰 즉시 지급!</span>
+        </div>
+      </div>
+    </div>
+
+    <header class="hdr" id="hdr">
+      <div class="hdr-wrap">
+        <a href="index.html" class="hdr-logo"
+          >DAR<span class="accent">AM</span></a
+        >
+        <nav class="hdr-nav">
+          <a href="index.html">전체</a><a href="#">슬랙스</a><a href="#">데님</a
+          ><a href="#">와이드</a><a href="#">조거</a
+          ><a href="#" class="sale-link"
+            >세일 <span class="nav-badge">40%↓</span></a
+          >
+        </nav>
+        <div class="hdr-actions">
+          <a href="login.html"><button class="hdr-login-btn">로그인</button></a>
+        </div>
+      </div>
+    </header>
+
+    <div class="join-wrap">
+      <div class="join-box">
+        <!-- STEP BAR -->
+        <div class="steps" id="stepBar">
+          <div class="step active" id="step1">
+            <div class="step-circle">1</div>
+            <span class="step-label">약관 동의</span>
+          </div>
+          <div class="step-line" id="line1"></div>
+          <div class="step" id="step2">
+            <div class="step-circle">2</div>
+            <span class="step-label">정보 입력</span>
+          </div>
+          <div class="step-line" id="line2"></div>
+          <div class="step" id="step3">
+            <div class="step-circle">3</div>
+            <span class="step-label">가입 완료</span>
+          </div>
+        </div>
+
+        <!-- STEP 1: 약관 동의 -->
+        <div class="step-panel active" id="panel1">
+          <h2 class="join-title">약관 동의</h2>
+          <p class="join-subtitle">
+            다람 서비스 이용을 위해 아래 약관에 동의해주세요.
+          </p>
+
+          <div class="terms-box">
+            <div class="terms-all">
+              <input
+                type="checkbox"
+                id="agreeAll"
+                onchange="toggleAllTerms(this)" />
+              <span>전체 동의 (선택 항목 포함)</span>
+            </div>
+            <div class="terms-item">
+              <input type="checkbox" class="term-req" id="t1" />
+              <span>[필수] 이용약관 동의<span class="req-tag">필수</span></span>
+              <a href="#">보기</a>
+            </div>
+            <div class="terms-item">
+              <input type="checkbox" class="term-req" id="t2" />
+              <span
+                >[필수] 개인정보 수집 및 이용 동의<span class="req-tag"
+                  >필수</span
+                ></span
+              >
+              <a href="#">보기</a>
+            </div>
+            <div class="terms-item">
+              <input type="checkbox" id="t3" />
+              <span
+                >[선택] 마케팅 정보 수신 동의<span class="opt-tag"
+                  >선택</span
+                ></span
+              >
+              <a href="#">보기</a>
+            </div>
+            <div class="terms-item">
+              <input type="checkbox" id="t4" />
+              <span
+                >[선택] SMS/카카오 알림 수신 동의<span class="opt-tag"
+                  >선택</span
+                ></span
+              >
+              <a href="#">보기</a>
+            </div>
+          </div>
+
+          <button class="btn-join" onclick="goStep2()">다음 단계</button>
+          <div class="agree-bottom">
+            이미 계정이 있으신가요? <a href="login.html">로그인</a>
+          </div>
+        </div>
+
+        <!-- STEP 2: 정보 입력 -->
+        <div class="step-panel" id="panel2">
+          <h2 class="join-title">정보 입력</h2>
+          <p class="join-subtitle">회원 정보를 입력해주세요.</p>
+
+          <div class="form-group">
+            <label class="form-label" for="j-email"
+              >이메일 <span class="req">*</span></label
+            >
+            <div class="input-with-btn">
+              <input
+                class="form-input"
+                id="j-email"
+                type="email"
+                placeholder="example@email.com"
+                autocomplete="email" />
+              <button class="verify-btn" onclick="sendVerify()">
+                인증하기
+              </button>
+            </div>
+            <div class="form-hint">가입 확인 이메일이 발송됩니다.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="j-pw"
+              >비밀번호 <span class="req">*</span></label
+            >
+            <input
+              class="form-input"
+              id="j-pw"
+              type="password"
+              placeholder="영문+숫자+특수문자 8자 이상"
+              oninput="checkPwStrength(this.value)" />
+            <div class="pw-strength">
+              <div class="pw-strength-bar">
+                <div
+                  class="pw-strength-fill"
+                  id="pwFill"
+                  style="width: 0%; background: var(--border)"></div>
+              </div>
+              <div class="pw-strength-text" id="pwText">
+                비밀번호를 입력하세요
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="j-pw2"
+              >비밀번호 확인 <span class="req">*</span></label
+            >
+            <input
+              class="form-input"
+              id="j-pw2"
+              type="password"
+              placeholder="비밀번호를 한 번 더 입력하세요" />
+            <div class="form-error" id="pw2Err">
+              비밀번호가 일치하지 않습니다.
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="j-name"
+                >이름 <span class="req">*</span></label
+              >
+              <input
+                class="form-input"
+                id="j-name"
+                type="text"
+                placeholder="홍길동"
+                autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="j-phone"
+                >휴대폰 번호 <span class="req">*</span></label
+              >
+              <input
+                class="form-input"
+                id="j-phone"
+                type="tel"
+                placeholder="010-0000-0000"
+                autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="j-birth"
+              >생년월일
+              <span
+                style="font-size: 11px; color: var(--ink3); font-weight: 400"
+                >(선택)</span
+              ></label
+            >
+            <input class="form-input" id="j-birth" type="date" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label"
+              >성별
+              <span
+                style="font-size: 11px; color: var(--ink3); font-weight: 400"
+                >(선택)</span
+              ></label
+            >
+            <div style="display: flex; gap: 10px">
+              <button
+                class="btn-ghost"
+                id="genF"
+                onclick="selectGender('F')"
+                style="flex: 1">
+                여성
+              </button>
+              <button
+                class="btn-ghost"
+                id="genM"
+                onclick="selectGender('M')"
+                style="flex: 1">
+                남성
+              </button>
+              <button
+                class="btn-ghost"
+                id="genN"
+                onclick="selectGender('N')"
+                style="flex: 1">
+                선택 안 함
+              </button>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 8px">
+            <button
+              class="btn-ghost"
+              style="height: 52px; flex: 1"
+              onclick="goStep1()">
+              ← 이전
+            </button>
+            <button
+              class="btn-join"
+              style="flex: 2; margin: 0"
+              onclick="doJoin()">
+              가입하기
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: 완료 -->
+        <div class="step-panel" id="panel3">
+          <div class="welcome-card">
+            <div class="welcome-icon">🎉</div>
+            <div class="welcome-title">가입을 축하드려요!</div>
+            <p class="welcome-desc">
+              다람 회원이 되신 걸 환영합니다.<br />아래 쿠폰으로 첫 구매를
+              즐겨보세요!
+            </p>
+            <div class="welcome-coupon">10% 할인 쿠폰 지급 완료!</div>
+          </div>
+
+          <div
+            style="
+              background: var(--white);
+              border: 1.5px solid var(--border);
+              border-radius: var(--radius-lg);
+              padding: 20px;
+              margin-bottom: 24px;
+            ">
+            <div style="font-size: 13px; font-weight: 700; margin-bottom: 14px">
+              🎁 신규 가입 혜택
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  font-size: 13px;
+                ">
+                <span>첫 구매 10% 할인 쿠폰</span>
+                <span style="color: var(--coral); font-weight: 700"
+                  >즉시 사용 가능</span
+                >
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  font-size: 13px;
+                ">
+                <span>회원 등급 혜택 (일반 → 가입 즉시)</span>
+                <span style="color: var(--mint-dk); font-weight: 700"
+                  >적용 완료</span
+                >
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  font-size: 13px;
+                ">
+                <span>신상품 이메일 알림</span>
+                <span style="color: var(--sky); font-weight: 700"
+                  >구독 완료</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-join" onclick="location.href = 'index.html'">
+            쇼핑 시작하기 →
+          </button>
+          <button
+            class="btn-ghost"
+            style="width: 100%; height: 44px; margin-top: 8px"
+            onclick="location.href = 'mypage.html'">
+            마이페이지 가기
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="ft-main">
+        <div class="ft-brand">
+          <span class="ft-logo">DAR<span class="accent">AM</span></span>
+          <p class="ft-about">여성 바지만 전문으로.</p>
+          <div class="ft-biz">상호: 다람 | 사업자등록번호: 000-00-00000</div>
+        </div>
+        <div class="ft-col">
+          <p class="ft-col-title">고객지원</p>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">1:1 문의</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-bottom">
+        <p class="ft-copy">© 2025 Daram.</p>
+        <div class="ft-links">
+          <a href="#">이용약관</a><a href="#">개인정보처리방침</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      window.addEventListener(
+        "scroll",
+        () =>
+          document
+            .getElementById("hdr")
+            .classList.toggle("shadow", scrollY > 24),
+        { passive: true },
+      );
+
+      function toggleAllTerms(el) {
+        document
+          .querySelectorAll(".terms-box input[type=checkbox]")
+          .forEach((c) => (c.checked = el.checked));
+      }
+      document
+        .querySelectorAll(".terms-box input[type=checkbox]:not(#agreeAll)")
+        .forEach((c) => {
+          c.addEventListener("change", () => {
+            const all = [
+              ...document.querySelectorAll(
+                ".terms-box input[type=checkbox]:not(#agreeAll)",
+              ),
+            ];
+            document.getElementById("agreeAll").checked = all.every(
+              (x) => x.checked,
+            );
+          });
+        });
+
+      function goStep1() {
+        showPanel(1);
+      }
+
+      function goStep2() {
+        const req = [
+          document.getElementById("t1"),
+          document.getElementById("t2"),
+        ];
+        if (!req.every((r) => r.checked)) {
+          alert("필수 약관에 동의해주세요.");
+          return;
+        }
+        showPanel(2);
+      }
+
+      function showPanel(n) {
+        document
+          .querySelectorAll(".step-panel")
+          .forEach((p) => p.classList.remove("active"));
+        document.getElementById("panel" + n).classList.add("active");
+        [1, 2, 3].forEach((i) => {
+          const s = document.getElementById("step" + i);
+          s.classList.remove("active", "done");
+          if (i < n) s.classList.add("done");
+          else if (i === n) s.classList.add("active");
+        });
+        [1, 2].forEach((i) => {
+          const l = document.getElementById("line" + i);
+          l.classList.toggle("done", i < n);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      let genderSel = "";
+      function selectGender(g) {
+        genderSel = g;
+        ["F", "M", "N"].forEach((x) => {
+          const b = document.getElementById("gen" + x);
+          if (x === g) {
+            b.style.background =
+              b.style.borderColor =
+              b.style.background =
+                "var(--ink)";
+            b.style.color = "#fff";
+          } else {
+            b.removeAttribute("style");
+          }
+        });
+      }
+
+      function sendVerify() {
+        const email = document.getElementById("j-email").value;
+        if (!email || !email.includes("@")) {
+          alert("올바른 이메일을 입력해주세요.");
+          return;
+        }
+        alert("인증 이메일을 발송했습니다!\n" + email);
+      }
+
+      function checkPwStrength(pw) {
+        let score = 0;
+        if (pw.length >= 8) score++;
+        if (/[A-Z]/.test(pw)) score++;
+        if (/[0-9]/.test(pw)) score++;
+        if (/[^A-Za-z0-9]/.test(pw)) score++;
+        const fill = document.getElementById("pwFill");
+        const text = document.getElementById("pwText");
+        const states = [
+          { w: "0%", c: "var(--border)", t: "비밀번호를 입력하세요" },
+          { w: "25%", c: "var(--coral)", t: "매우 약함" },
+          { w: "50%", c: "var(--yellow)", t: "보통" },
+          { w: "75%", c: "var(--sky)", t: "강함" },
+          { w: "100%", c: "var(--mint)", t: "매우 강함" },
+        ];
+        fill.style.width = states[score].w;
+        fill.style.background = states[score].c;
+        text.textContent = states[score].t;
+      }
+
+      function doJoin() {
+        const email = document.getElementById("j-email").value;
+        const pw = document.getElementById("j-pw").value;
+        const pw2 = document.getElementById("j-pw2").value;
+        const name = document.getElementById("j-name").value;
+        const phone = document.getElementById("j-phone").value;
+
+        if (!email || !pw || !pw2 || !name || !phone) {
+          alert("필수 항목을 모두 입력해주세요.");
+          return;
+        }
+        if (pw !== pw2) {
+          document.getElementById("pw2Err").classList.add("show");
+          document.getElementById("j-pw2").classList.add("error");
+          return;
+        }
+        document.getElementById("pw2Err").classList.remove("show");
+        // 실제 구현: API 연동
+        showPanel(3);
+      }
+    </script>
+  </body>
+</html>

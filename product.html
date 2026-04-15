@@ -1,0 +1,1830 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="슬림핏 울 슬랙스 — DARAM 여성 바지 전문 쇼핑몰" />
+    <title>슬림핏 울 슬랙스 | DARAM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="common.css" />
+    <style>
+      /* ── PRODUCT PAGE ── */
+      .pd-wrap {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding: 32px var(--pad-x) 80px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 56px;
+        align-items: flex-start;
+      }
+
+      /* ── GALLERY ── */
+      .gallery {
+        position: sticky;
+        top: 84px;
+      }
+      .gallery-main {
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        background: var(--border2);
+        aspect-ratio: 3/4;
+        position: relative;
+        cursor: zoom-in;
+      }
+      .gallery-main img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+      .gallery-main:hover img {
+        transform: scale(1.04);
+      }
+      .gallery-badge {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .gbadge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 100px;
+        line-height: 1;
+      }
+      .gb-new {
+        background: var(--mint);
+        color: #fff;
+      }
+      .gb-best {
+        background: var(--yellow);
+        color: var(--ink);
+      }
+      .gallery-wish {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(4px);
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        color: var(--ink3);
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          color 0.2s;
+      }
+      .gallery-wish:hover {
+        transform: scale(1.1);
+      }
+      .gallery-wish.liked {
+        color: var(--coral);
+      }
+      .gallery-thumbs {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .gallery-thumbs::-webkit-scrollbar {
+        display: none;
+      }
+      .gthumb {
+        width: 72px;
+        height: 90px;
+        flex-shrink: 0;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: border-color 0.15s;
+      }
+      .gthumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .gthumb.active {
+        border-color: var(--mint);
+      }
+
+      /* ── PRODUCT INFO ── */
+      .pd-info {
+        padding-top: 4px;
+      }
+      .pd-brand {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--mint-dk);
+        margin-bottom: 8px;
+      }
+      .pd-name {
+        font-size: clamp(22px, 2.5vw, 30px);
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        margin-bottom: 12px;
+      }
+      .pd-rating {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .pd-stars {
+        display: flex;
+        gap: 2px;
+      }
+      .pd-stars span {
+        font-size: 14px;
+        color: var(--yellow);
+      }
+      .pd-stars span.empty {
+        color: var(--border);
+      }
+      .pd-rating-score {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .pd-rating-count {
+        font-size: 13px;
+        color: var(--mint-dk);
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      .pd-price-row {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        padding: 16px 0;
+        border-top: 1px solid var(--border2);
+        border-bottom: 1px solid var(--border2);
+        margin-bottom: 24px;
+      }
+      .pd-price-now {
+        font-size: 28px;
+        font-weight: 900;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+      }
+      .pd-price-was {
+        font-size: 16px;
+        color: var(--ink3);
+        text-decoration: line-through;
+      }
+      .pd-price-off {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--coral);
+      }
+      .pd-price-badge {
+        margin-left: auto;
+        background: var(--yel-lt);
+        color: #b09200;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 100px;
+      }
+
+      /* 옵션 선택 */
+      .pd-option-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .pd-option-title a {
+        font-weight: 400;
+        color: var(--mint-dk);
+        font-size: 12px;
+      }
+
+      .pd-colors {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+      .pd-color {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        cursor: pointer;
+        position: relative;
+        transition: transform 0.15s;
+      }
+      .pd-color::after {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        transition: border-color 0.15s;
+      }
+      .pd-color:hover {
+        transform: scale(1.1);
+      }
+      .pd-color.active::after {
+        border-color: var(--mint);
+      }
+      .pd-color-name {
+        font-size: 12px;
+        color: var(--ink3);
+        margin-top: 6px;
+        margin-bottom: 24px;
+      }
+
+      .pd-sizes {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+      .pd-size {
+        min-width: 52px;
+        height: 44px;
+        padding: 0 14px;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--white);
+        color: var(--ink2);
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .pd-size:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+      .pd-size.active {
+        border-color: var(--mint);
+        background: var(--mint-lt);
+        color: var(--mint-dk);
+      }
+      .pd-size.soldout {
+        opacity: 0.35;
+        cursor: not-allowed;
+        text-decoration: line-through;
+      }
+      .pd-size-guide {
+        font-size: 12px;
+        color: var(--mint-dk);
+        margin-bottom: 24px;
+        cursor: pointer;
+      }
+      .pd-size-guide:hover {
+        text-decoration: underline;
+      }
+
+      /* 수량 */
+      .pd-qty-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .pd-qty-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .pd-qty {
+        display: flex;
+        align-items: center;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+      }
+      .pd-qty button {
+        width: 40px;
+        height: 40px;
+        background: none;
+        border: none;
+        color: var(--ink2);
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .pd-qty button:hover {
+        background: var(--bg);
+      }
+      .pd-qty-val {
+        width: 48px;
+        text-align: center;
+        font-size: 15px;
+        font-weight: 700;
+        border: none;
+        background: none;
+      }
+      .pd-qty-val:focus {
+        outline: none;
+      }
+
+      /* 총 금액 */
+      .pd-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 0;
+        border-top: 1px solid var(--border2);
+        margin-bottom: 16px;
+      }
+      .pd-total-label {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .pd-total-price {
+        font-size: 26px;
+        font-weight: 900;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+      }
+      .pd-total-sub {
+        font-size: 12px;
+        color: var(--ink3);
+        margin-top: 2px;
+      }
+
+      /* CTA 버튼 */
+      .pd-cta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .btn-cart {
+        height: 54px;
+        border-radius: var(--radius-sm);
+        background: none;
+        border: 2px solid var(--ink);
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          color 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+      .btn-cart:hover {
+        background: var(--ink);
+        color: #fff;
+      }
+      .btn-buy {
+        height: 54px;
+        border-radius: var(--radius-sm);
+        background: var(--mint);
+        color: #fff;
+        border: none;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(38, 201, 160, 0.35);
+        transition:
+          background 0.2s,
+          transform 0.15s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+      .btn-buy:hover {
+        background: var(--mint-dk);
+        transform: translateY(-1px);
+      }
+      .pd-share-row {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+      }
+      .pd-share-btn {
+        height: 38px;
+        padding: 0 16px;
+        background: none;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ink3);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+      }
+      .pd-share-btn:hover {
+        border-color: var(--ink3);
+        color: var(--ink);
+      }
+
+      /* 배송 안내 */
+      .pd-delivery {
+        margin-top: 20px;
+        padding: 16px;
+        background: var(--bg);
+        border-radius: var(--radius-md);
+      }
+      .pd-del-row {
+        display: flex;
+        gap: 10px;
+        font-size: 13px;
+        margin-bottom: 8px;
+      }
+      .pd-del-row:last-child {
+        margin-bottom: 0;
+      }
+      .pd-del-label {
+        color: var(--ink3);
+        min-width: 60px;
+        flex-shrink: 0;
+      }
+      .pd-del-val {
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .pd-del-val strong {
+        color: var(--mint-dk);
+        font-weight: 700;
+      }
+
+      /* ── PRODUCT DETAIL TABS ── */
+      .pd-tabs {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding: 0 var(--pad-x);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        gap: 0;
+      }
+      .pd-tab {
+        padding: 16px 24px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--ink3);
+        background: none;
+        border: none;
+        border-bottom: 2px solid transparent;
+        cursor: pointer;
+        transition: color 0.15s;
+        margin-bottom: -1px;
+      }
+      .pd-tab.active {
+        color: var(--ink);
+        border-bottom-color: var(--mint);
+      }
+
+      .pd-tab-body {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding: 40px var(--pad-x) 80px;
+      }
+
+      /* 상세 정보 */
+      .pd-detail-imgs {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        margin-bottom: 48px;
+      }
+      .pd-detail-imgs img {
+        width: 100%;
+        border-radius: var(--radius-md);
+      }
+      .pd-spec-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        margin-bottom: 32px;
+      }
+      .pd-spec-table th,
+      .pd-spec-table td {
+        padding: 12px 16px;
+        text-align: left;
+        border-bottom: 1px solid var(--border2);
+      }
+      .pd-spec-table th {
+        width: 120px;
+        color: var(--ink3);
+        font-weight: 500;
+        background: var(--bg);
+      }
+      .pd-spec-table td {
+        color: var(--ink);
+        font-weight: 400;
+      }
+
+      /* 사이즈 가이드 */
+      .size-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        margin-bottom: 24px;
+      }
+      .size-table th,
+      .size-table td {
+        padding: 12px 16px;
+        text-align: center;
+        border: 1px solid var(--border);
+      }
+      .size-table thead th {
+        background: var(--ink);
+        color: #fff;
+        font-weight: 700;
+      }
+      .size-table tbody tr:nth-child(even) {
+        background: var(--bg);
+      }
+
+      /* 리뷰 */
+      .review-summary {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 40px;
+        padding: 32px 0;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 32px;
+      }
+      .rs-score {
+        text-align: center;
+      }
+      .rs-big {
+        font-size: 56px;
+        font-weight: 900;
+        color: var(--ink);
+        line-height: 1;
+      }
+      .rs-stars {
+        display: flex;
+        justify-content: center;
+        gap: 2px;
+        margin: 8px 0;
+      }
+      .rs-stars span {
+        font-size: 20px;
+        color: var(--yellow);
+      }
+      .rs-count {
+        font-size: 13px;
+        color: var(--ink3);
+      }
+      .rs-bars {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        justify-content: center;
+      }
+      .rs-bar-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+      }
+      .rs-bar-label {
+        min-width: 28px;
+        color: var(--ink3);
+      }
+      .rs-bar-track {
+        flex: 1;
+        height: 6px;
+        background: var(--border2);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .rs-bar-fill {
+        height: 100%;
+        background: var(--yellow);
+        border-radius: 3px;
+      }
+      .rs-bar-pct {
+        min-width: 32px;
+        color: var(--ink3);
+        text-align: right;
+      }
+
+      .rev-list {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .rev-item {
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border2);
+      }
+      .rev-item:last-child {
+        border-bottom: none;
+      }
+      .rev-item-hd {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 10px;
+      }
+      .rev-item-user {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .rev-item-info {
+        font-size: 11px;
+        color: var(--ink3);
+        margin-top: 3px;
+      }
+      .rev-item-date {
+        font-size: 12px;
+        color: var(--ink3);
+      }
+      .rev-item-stars {
+        display: flex;
+        gap: 1px;
+        margin-bottom: 8px;
+      }
+      .rev-item-stars span {
+        font-size: 13px;
+        color: var(--yellow);
+      }
+      .rev-item-body {
+        font-size: 13px;
+        color: var(--ink2);
+        line-height: 1.8;
+      }
+      .rev-item-imgs {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .rev-item-img {
+        width: 72px;
+        height: 72px;
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .rev-help {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+        align-items: center;
+      }
+      .rev-help-text {
+        font-size: 12px;
+        color: var(--ink3);
+      }
+      .rev-help-btn {
+        height: 28px;
+        padding: 0 12px;
+        background: none;
+        border: 1px solid var(--border);
+        border-radius: 100px;
+        font-size: 11px;
+        color: var(--ink3);
+        cursor: pointer;
+        transition:
+          border-color 0.15s,
+          color 0.15s;
+      }
+      .rev-help-btn:hover {
+        border-color: var(--ink3);
+        color: var(--ink);
+      }
+
+      /* 관련 상품 */
+      .related-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px 14px;
+      }
+      .prod-card {
+        cursor: pointer;
+      }
+      .prod-thumb {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius-lg);
+        background: var(--border2);
+        margin-bottom: 10px;
+      }
+      .prod-thumb img {
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        transition: transform 0.45s;
+      }
+      .prod-card:hover .prod-thumb img {
+        transform: scale(1.05);
+      }
+      .prod-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        padding: 4px 9px;
+        border-radius: 100px;
+      }
+      .pb-new {
+        background: var(--mint);
+        color: #fff;
+      }
+      .pb-best {
+        background: var(--yellow);
+        color: var(--ink);
+      }
+      .pb-sale {
+        background: var(--coral);
+        color: #fff;
+      }
+      .prod-wish {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.9);
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        color: var(--ink3);
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .prod-card:hover .prod-wish {
+        opacity: 1;
+      }
+      .prod-wish.liked {
+        opacity: 1;
+        color: var(--coral);
+      }
+      .prod-name {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink);
+        margin-bottom: 6px;
+        line-height: 1.4;
+      }
+      .prod-price {
+        display: flex;
+        gap: 6px;
+        align-items: baseline;
+      }
+      .price-now {
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .price-was {
+        font-size: 11px;
+        color: var(--ink3);
+        text-decoration: line-through;
+      }
+      .price-off {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--coral);
+      }
+
+      /* 탭 패널 숨김 */
+      .tab-panel {
+        display: none;
+      }
+      .tab-panel.active {
+        display: block;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 1024px) {
+        .pd-wrap {
+          gap: 36px;
+        }
+        .gallery {
+          position: static;
+        }
+        .related-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 768px) {
+        .pd-wrap {
+          grid-template-columns: 1fr;
+          gap: 24px;
+          padding-top: 20px;
+        }
+        .gallery {
+          position: static;
+        }
+        .pd-tabs {
+          overflow-x: auto;
+          scrollbar-width: none;
+        }
+        .pd-tabs::-webkit-scrollbar {
+          display: none;
+        }
+        .pd-tab {
+          white-space: nowrap;
+          padding: 14px 16px;
+        }
+        .pd-tab-body {
+          padding: 28px var(--pad-x) 60px;
+        }
+        .review-summary {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .related-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .pd-cta {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 480px) {
+        .related-grid {
+          gap: 12px 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- MOBILE DRAWER -->
+    <div class="mob-drawer" id="mobDrawer">
+      <div class="mob-drawer-hd">
+        <span class="mob-drawer-logo">DAR<span class="accent">AM</span></span>
+        <button class="mob-drawer-close" id="mobClose">✕</button>
+      </div>
+      <div class="mob-drawer-body">
+        <a href="index.html" class="mob-nav-item"
+          ><span>전체 바지</span><span class="count-pill">172</span></a
+        >
+        <a href="#" class="mob-nav-item"
+          ><span>슬랙스</span><span class="count-pill">48</span></a
+        >
+        <a href="#" class="mob-nav-item"
+          ><span>데님 · 청바지</span><span class="count-pill">62</span></a
+        >
+        <a href="#" class="mob-nav-item"
+          ><span>와이드팬츠</span><span class="count-pill">35</span></a
+        >
+        <a href="#" class="mob-nav-item"
+          ><span>조거팬츠</span><span class="count-pill">27</span></a
+        >
+        <a href="#" class="mob-nav-item sale-item"
+          ><span>🔥 세일</span><span class="count-pill">44</span></a
+        >
+      </div>
+      <div class="mob-drawer-ft">
+        <div class="mob-drawer-ft-btns">
+          <a href="login.html"
+            ><button class="mob-btn-full mob-btn-login">로그인</button></a
+          >
+          <a href="join.html"
+            ><button class="mob-btn-full mob-btn-join">회원가입</button></a
+          >
+        </div>
+        <div class="mob-drawer-links">
+          <a href="#">고객센터</a><a href="mypage.html">마이페이지</a
+          ><a href="cart.html">장바구니</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANNOUNCE -->
+    <div class="ann-bar">
+      <div class="ann-track">
+        <div class="ann-item">
+          <div class="ann-dot m"></div>
+          <span>봄 신상 입고 완료 — 슬랙스·데님·와이드·조거</span>
+        </div>
+        <div class="ann-item">
+          <div class="ann-dot s"></div>
+          <span>5만원 이상 무료배송 · 30일 무료반품</span>
+        </div>
+        <div class="ann-item">
+          <div class="ann-dot y"></div>
+          <span>신규 가입 시 10% 쿠폰 즉시 지급</span>
+        </div>
+      </div>
+      <button
+        class="ann-close"
+        onclick="this.closest('.ann-bar').style.display = 'none'">
+        ✕
+      </button>
+    </div>
+
+    <!-- HEADER -->
+    <header class="hdr" id="hdr">
+      <div class="hdr-wrap">
+        <a href="index.html" class="hdr-logo"
+          >DAR<span class="accent">AM</span></a
+        >
+        <nav class="hdr-nav">
+          <a href="index.html">전체</a>
+          <a href="#" class="active">슬랙스</a>
+          <a href="#">데님</a>
+          <a href="#">와이드</a>
+          <a href="#">조거</a>
+          <a href="#" class="sale-link"
+            >세일 <span class="nav-badge">40%↓</span></a
+          >
+        </nav>
+        <div class="hdr-actions">
+          <button class="hdr-icon desk-only">
+            <svg
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+          </button>
+          <button class="hdr-icon desk-only" id="wishBtn">
+            <svg
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              viewBox="0 0 24 24">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+          </button>
+          <a href="cart.html"
+            ><button class="hdr-icon">
+              <svg
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                viewBox="0 0 24 24">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 0 1-8 0" /></svg
+              ><span class="hdr-cart-count">2</span>
+            </button></a
+          >
+          <a href="login.html"><button class="hdr-login-btn">로그인</button></a>
+          <button class="hdr-ham" id="hdrHam">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- BREADCRUMB -->
+    <nav class="breadcrumb" aria-label="경로">
+      <a href="index.html">홈</a><span class="sep">›</span>
+      <a href="#">슬랙스</a><span class="sep">›</span>
+      <span class="current">슬림핏 울 슬랙스</span>
+    </nav>
+
+    <!-- ── PRODUCT MAIN ── -->
+    <div class="pd-wrap">
+      <!-- GALLERY -->
+      <div class="gallery">
+        <div class="gallery-main" id="galleryMain">
+          <img
+            id="mainImg"
+            src="https://images.unsplash.com/photo-1594938298603-c8148c4b4b4a?w=800&q=85"
+            alt="슬림핏 울 슬랙스 블랙" />
+          <div class="gallery-badge">
+            <span class="gbadge gb-new">NEW</span>
+            <span class="gbadge gb-best">BEST</span>
+          </div>
+          <button class="gallery-wish" id="galleryWish">♡</button>
+        </div>
+        <div class="gallery-thumbs">
+          <div
+            class="gthumb active"
+            data-src="https://images.unsplash.com/photo-1594938298603-c8148c4b4b4a?w=800&q=85">
+            <img
+              src="https://images.unsplash.com/photo-1594938298603-c8148c4b4b4a?w=200&q=70"
+              alt="썸네일 1" />
+          </div>
+          <div
+            class="gthumb"
+            data-src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&q=85">
+            <img
+              src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=200&q=70"
+              alt="썸네일 2" />
+          </div>
+          <div
+            class="gthumb"
+            data-src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=85">
+            <img
+              src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200&q=70"
+              alt="썸네일 3" />
+          </div>
+          <div
+            class="gthumb"
+            data-src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=800&q=85">
+            <img
+              src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=200&q=70"
+              alt="썸네일 4" />
+          </div>
+        </div>
+      </div>
+
+      <!-- INFO -->
+      <div class="pd-info">
+        <div class="pd-brand">Daram Studio</div>
+        <h1 class="pd-name">슬림핏 울 슬랙스</h1>
+
+        <div class="pd-rating">
+          <div class="pd-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span
+            ><span>★</span>
+          </div>
+          <span class="pd-rating-score">4.9</span>
+          <span class="pd-rating-count">리뷰 284개</span>
+        </div>
+
+        <div class="pd-price-row">
+          <span class="pd-price-now">58,000원</span>
+          <span class="pd-price-was">78,000원</span>
+          <span class="pd-price-off">-26%</span>
+          <span class="pd-price-badge">🏷 회원 추가 5% 할인</span>
+        </div>
+
+        <!-- 색상 -->
+        <div class="pd-option-title">색상 선택 <a href="#">색상 가이드</a></div>
+        <div class="pd-colors">
+          <div
+            class="pd-color active"
+            style="background: #111"
+            title="블랙"
+            data-name="블랙"></div>
+          <div
+            class="pd-color"
+            style="background: #888"
+            title="그레이"
+            data-name="그레이"></div>
+          <div
+            class="pd-color"
+            style="background: #d4c5b0"
+            title="베이지"
+            data-name="베이지"></div>
+          <div
+            class="pd-color"
+            style="background: #4a6fa5"
+            title="네이비"
+            data-name="네이비"></div>
+        </div>
+        <div class="pd-color-name" id="colorName">선택됨: 블랙</div>
+
+        <!-- 사이즈 -->
+        <div class="pd-option-title">사이즈 선택</div>
+        <div class="pd-sizes">
+          <button class="pd-size" data-size="XS">XS</button>
+          <button class="pd-size active" data-size="S">S</button>
+          <button class="pd-size" data-size="M">M</button>
+          <button class="pd-size" data-size="L">L</button>
+          <button class="pd-size soldout" data-size="XL" disabled>XL</button>
+        </div>
+        <div
+          class="pd-size-guide"
+          onclick="document.getElementById('sizeTab').click()">
+          📏 사이즈 가이드 보기
+        </div>
+
+        <!-- 수량 -->
+        <div class="pd-qty-row">
+          <span class="pd-qty-title">수량</span>
+          <div class="pd-qty">
+            <button onclick="changeQty(-1)">−</button>
+            <input
+              class="pd-qty-val"
+              id="qtyVal"
+              type="number"
+              value="1"
+              min="1"
+              max="99"
+              readonly />
+            <button onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+
+        <!-- 총 금액 -->
+        <div class="pd-total">
+          <div>
+            <div class="pd-total-label">총 상품금액</div>
+            <div class="pd-total-sub">수량 <span id="totalQty">1</span>개</div>
+          </div>
+          <div style="text-align: right">
+            <div class="pd-total-price" id="totalPrice">58,000원</div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="pd-cta">
+          <button class="btn-cart" onclick="addToCart()">
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            장바구니 담기
+          </button>
+          <button class="btn-buy">
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            바로 구매하기
+          </button>
+        </div>
+        <div class="pd-share-row">
+          <button class="pd-share-btn">🔗 공유</button>
+          <button class="pd-share-btn">💬 카카오톡</button>
+          <button class="pd-share-btn">📋 링크 복사</button>
+        </div>
+
+        <!-- 배송 안내 -->
+        <div class="pd-delivery">
+          <div class="pd-del-row">
+            <span class="pd-del-label">배송</span
+            ><span class="pd-del-val"
+              ><strong>오후 2시 이전 주문 시 당일 출고</strong></span
+            >
+          </div>
+          <div class="pd-del-row">
+            <span class="pd-del-label">배송비</span
+            ><span class="pd-del-val"
+              >3,000원 (5만원 이상 <strong>무료</strong>)</span
+            >
+          </div>
+          <div class="pd-del-row">
+            <span class="pd-del-label">도착</span
+            ><span class="pd-del-val">내일(화) 도착 예정</span>
+          </div>
+          <div class="pd-del-row">
+            <span class="pd-del-label">반품</span
+            ><span class="pd-del-val">수령 후 30일 이내 무료 반품</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TABS ── -->
+    <div class="pd-tabs" role="tablist">
+      <button class="pd-tab active" role="tab" data-panel="detail">
+        상세정보
+      </button>
+      <button class="pd-tab" role="tab" data-panel="size" id="sizeTab">
+        사이즈 가이드
+      </button>
+      <button class="pd-tab" role="tab" data-panel="review">리뷰 (284)</button>
+      <button class="pd-tab" role="tab" data-panel="qna">Q&amp;A (12)</button>
+      <button class="pd-tab" role="tab" data-panel="ship">
+        배송/교환/반품
+      </button>
+    </div>
+
+    <div class="pd-tab-body">
+      <!-- 상세 정보 -->
+      <div class="tab-panel active" id="panel-detail">
+        <div class="pd-detail-imgs">
+          <img
+            src="https://images.unsplash.com/photo-1594938298603-c8148c4b4b4a?w=900&q=85"
+            alt="상세 이미지 1"
+            style="margin-bottom: 2px" />
+          <img
+            src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=900&q=85"
+            alt="상세 이미지 2" />
+        </div>
+        <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 16px">
+          상품 정보
+        </h3>
+        <table class="pd-spec-table">
+          <tr>
+            <th>소재</th>
+            <td>울 80%, 폴리에스터 20%</td>
+          </tr>
+          <tr>
+            <th>색상</th>
+            <td>블랙, 그레이, 베이지, 네이비</td>
+          </tr>
+          <tr>
+            <th>사이즈</th>
+            <td>XS, S, M, L (XL 품절)</td>
+          </tr>
+          <tr>
+            <th>세탁방법</th>
+            <td>드라이클리닝 권장 / 손세탁 가능</td>
+          </tr>
+          <tr>
+            <th>원산지</th>
+            <td>대한민국 (국내 직생산)</td>
+          </tr>
+          <tr>
+            <th>출시일</th>
+            <td>2025년 3월</td>
+          </tr>
+          <tr>
+            <th>제조사</th>
+            <td>다람 스튜디오</td>
+          </tr>
+        </table>
+        <p style="font-size: 12px; color: var(--ink3); line-height: 1.8">
+          ※ 모니터 환경에 따라 실제 색상과 다소 차이가 있을 수 있습니다.<br />※
+          모델 사이즈: S사이즈 착용 / 신장 168cm
+        </p>
+      </div>
+
+      <!-- 사이즈 가이드 -->
+      <div class="tab-panel" id="panel-size">
+        <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 8px">
+          사이즈 가이드
+        </h3>
+        <p style="font-size: 13px; color: var(--ink3); margin-bottom: 24px">
+          단위: cm / 측정 방법에 따라 1~3cm 오차가 있을 수 있습니다.
+        </p>
+        <table class="size-table">
+          <thead>
+            <tr>
+              <th>사이즈</th>
+              <th>허리</th>
+              <th>힙</th>
+              <th>허벅지</th>
+              <th>밑위</th>
+              <th>총장</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>XS</td>
+              <td>62</td>
+              <td>86</td>
+              <td>48</td>
+              <td>25</td>
+              <td>96</td>
+            </tr>
+            <tr>
+              <td>S</td>
+              <td>66</td>
+              <td>90</td>
+              <td>50</td>
+              <td>26</td>
+              <td>97</td>
+            </tr>
+            <tr>
+              <td>M</td>
+              <td>70</td>
+              <td>94</td>
+              <td>52</td>
+              <td>27</td>
+              <td>98</td>
+            </tr>
+            <tr>
+              <td>L</td>
+              <td>74</td>
+              <td>98</td>
+              <td>54</td>
+              <td>28</td>
+              <td>99</td>
+            </tr>
+            <tr>
+              <td>XL</td>
+              <td>78</td>
+              <td>102</td>
+              <td>56</td>
+              <td>29</td>
+              <td>100</td>
+            </tr>
+          </tbody>
+        </table>
+        <div
+          style="
+            background: var(--sky-lt);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            font-size: 13px;
+            color: var(--ink2);
+            line-height: 1.8;
+          ">
+          💡 <strong>핏 추천:</strong> 허리 둘레를 기준으로 선택하시되, 힙이
+          크신 분은 한 사이즈 업을 권장합니다.
+        </div>
+      </div>
+
+      <!-- 리뷰 -->
+      <div class="tab-panel" id="panel-review">
+        <div class="review-summary">
+          <div class="rs-score">
+            <div class="rs-big">4.9</div>
+            <div class="rs-stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span
+              ><span>★</span>
+            </div>
+            <div class="rs-count">284개 리뷰</div>
+          </div>
+          <div class="rs-bars">
+            <div class="rs-bar-row">
+              <span class="rs-bar-label">5점</span>
+              <div class="rs-bar-track">
+                <div class="rs-bar-fill" style="width: 87%"></div>
+              </div>
+              <span class="rs-bar-pct">87%</span>
+            </div>
+            <div class="rs-bar-row">
+              <span class="rs-bar-label">4점</span>
+              <div class="rs-bar-track">
+                <div class="rs-bar-fill" style="width: 9%"></div>
+              </div>
+              <span class="rs-bar-pct">9%</span>
+            </div>
+            <div class="rs-bar-row">
+              <span class="rs-bar-label">3점</span>
+              <div class="rs-bar-track">
+                <div class="rs-bar-fill" style="width: 3%"></div>
+              </div>
+              <span class="rs-bar-pct">3%</span>
+            </div>
+            <div class="rs-bar-row">
+              <span class="rs-bar-label">2점</span>
+              <div class="rs-bar-track">
+                <div class="rs-bar-fill" style="width: 1%"></div>
+              </div>
+              <span class="rs-bar-pct">1%</span>
+            </div>
+            <div class="rs-bar-row">
+              <span class="rs-bar-label">1점</span>
+              <div class="rs-bar-track">
+                <div class="rs-bar-fill" style="width: 0%"></div>
+              </div>
+              <span class="rs-bar-pct">0%</span>
+            </div>
+          </div>
+        </div>
+        <div class="rev-list">
+          <div class="rev-item">
+            <div class="rev-item-hd">
+              <div>
+                <div class="rev-item-user">김지은</div>
+                <div class="rev-item-info">S · 블랙 / 키 162cm 체중 50kg</div>
+              </div>
+              <div class="rev-item-date">2025.03.12</div>
+            </div>
+            <div class="rev-item-stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span
+              ><span>★</span>
+            </div>
+            <p class="rev-item-body">
+              슬랙스 핏이 너무 예뻐요! 허리는 여유 있고 다리 라인이 살아있어서
+              매일 입게 되는 아이템이에요. 세탁 후에도 형태 잘 유지됩니다.
+              재구매 예정!
+            </p>
+            <div class="rev-item-imgs">
+              <div class="rev-item-img">
+                <img
+                  src="https://images.unsplash.com/photo-1594938298603-c8148c4b4b4a?w=150&q=70"
+                  alt="리뷰 이미지" />
+              </div>
+            </div>
+            <div class="rev-help">
+              <span class="rev-help-text">이 리뷰가 도움이 됐나요?</span
+              ><button class="rev-help-btn">👍 도움돼요 (24)</button>
+            </div>
+          </div>
+          <div class="rev-item">
+            <div class="rev-item-hd">
+              <div>
+                <div class="rev-item-user">이수민</div>
+                <div class="rev-item-info">M · 그레이 / 키 168cm 체중 57kg</div>
+              </div>
+              <div class="rev-item-date">2025.03.05</div>
+            </div>
+            <div class="rev-item-stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span
+              ><span>★</span>
+            </div>
+            <p class="rev-item-body">
+              그레이 컬러 너무 예쁘게 왔어요. 울 소재라 따뜻하고 핏이 정말
+              슬림하게 살아있어요. 오피스룩으로 강추!
+            </p>
+            <div class="rev-help">
+              <span class="rev-help-text">이 리뷰가 도움이 됐나요?</span
+              ><button class="rev-help-btn">👍 도움돼요 (18)</button>
+            </div>
+          </div>
+          <div class="rev-item">
+            <div class="rev-item-hd">
+              <div>
+                <div class="rev-item-user">박하연</div>
+                <div class="rev-item-info">S · 베이지 / 키 165cm 체중 52kg</div>
+              </div>
+              <div class="rev-item-date">2025.02.28</div>
+            </div>
+            <div class="rev-item-stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span
+              ><span style="color: var(--border)">★</span>
+            </div>
+            <p class="rev-item-body">
+              베이지 색상 정말 예쁜데 생각보다 약간 어두운 베이지예요. 핏은
+              완벽하고 소재도 좋아요. 다음엔 블랙도 살 것 같아요.
+            </p>
+            <div class="rev-help">
+              <span class="rev-help-text">이 리뷰가 도움이 됐나요?</span
+              ><button class="rev-help-btn">👍 도움돼요 (9)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q&A -->
+      <div class="tab-panel" id="panel-qna">
+        <div style="text-align: center; padding: 48px 0; color: var(--ink3)">
+          <div style="font-size: 40px; margin-bottom: 12px">💬</div>
+          <div style="font-size: 16px; font-weight: 700; margin-bottom: 8px">
+            궁금한 점이 있으신가요?
+          </div>
+          <p style="font-size: 13px; line-height: 1.8">
+            사이즈, 소재, 착용감 등 어떤 것이든 물어봐 주세요.<br />영업일 기준
+            24시간 이내에 답변해드립니다.
+          </p>
+          <button class="btn-primary" style="margin-top: 20px">질문하기</button>
+        </div>
+      </div>
+
+      <!-- 배송/교환/반품 -->
+      <div class="tab-panel" id="panel-ship">
+        <div style="display: grid; gap: 24px; max-width: 600px">
+          <div>
+            <h4
+              style="
+                font-size: 14px;
+                font-weight: 700;
+                margin-bottom: 10px;
+                color: var(--mint-dk);
+              ">
+              📦 배송 안내
+            </h4>
+            <ul
+              style="
+                font-size: 13px;
+                color: var(--ink2);
+                line-height: 2;
+                list-style: disc;
+                padding-left: 20px;
+              ">
+              <li>오후 2시 이전 주문 시 당일 출고</li>
+              <li>배송비 3,000원 (5만원 이상 무료배송)</li>
+              <li>제주·도서산간 지역 추가 배송비 발생</li>
+              <li>평균 배송 기간: 1~3 영업일</li>
+            </ul>
+          </div>
+          <div>
+            <h4
+              style="
+                font-size: 14px;
+                font-weight: 700;
+                margin-bottom: 10px;
+                color: var(--sky);
+              ">
+              🔄 교환/반품 안내
+            </h4>
+            <ul
+              style="
+                font-size: 13px;
+                color: var(--ink2);
+                line-height: 2;
+                list-style: disc;
+                padding-left: 20px;
+              ">
+              <li>수령 후 30일 이내 무료 반품 가능</li>
+              <li>미착용·미세탁·택 부착 상태여야 합니다</li>
+              <li>단순 변심 교환 시 왕복 배송비 고객 부담</li>
+              <li>불량 제품은 전액 환불 및 무료 수거</li>
+            </ul>
+          </div>
+          <div>
+            <h4
+              style="
+                font-size: 14px;
+                font-weight: 700;
+                margin-bottom: 10px;
+                color: var(--coral);
+              ">
+              ⚠️ 반품 불가 사유
+            </h4>
+            <ul
+              style="
+                font-size: 13px;
+                color: var(--ink2);
+                line-height: 2;
+                list-style: disc;
+                padding-left: 20px;
+              ">
+              <li>착용 흔적, 세탁, 오염이 있는 경우</li>
+              <li>택 제거 또는 포장 파손된 경우</li>
+              <li>수령 후 30일 초과</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 관련 상품 -->
+    <div
+      style="
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding: 0 var(--pad-x) 80px;
+      ">
+      <div style="margin-bottom: 24px">
+        <div
+          style="
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--mint);
+            margin-bottom: 6px;
+          ">
+          Related Products
+        </div>
+        <div style="font-size: 22px; font-weight: 900; letter-spacing: -0.02em">
+          함께 보면 좋은 상품
+        </div>
+      </div>
+      <div class="related-grid">
+        <div class="prod-card">
+          <div class="prod-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400&q=80"
+              alt="데님"
+              loading="lazy" /><span class="prod-badge pb-best">BEST</span
+            ><button class="prod-wish">♡</button>
+          </div>
+          <div class="prod-name">스트레이트 워싱 데님</div>
+          <div class="prod-price">
+            <span class="price-now">49,000원</span
+            ><span class="price-was">65,000원</span
+            ><span class="price-off">-25%</span>
+          </div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&q=80"
+              alt="와이드"
+              loading="lazy" /><span class="prod-badge pb-new">NEW</span
+            ><button class="prod-wish">♡</button>
+          </div>
+          <div class="prod-name">린넨 와이드 팬츠</div>
+          <div class="prod-price"><span class="price-now">52,000원</span></div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=400&q=80"
+              alt="치노"
+              loading="lazy" /><span class="prod-badge pb-best">BEST</span
+            ><button class="prod-wish">♡</button>
+          </div>
+          <div class="prod-name">테이퍼드 치노 팬츠</div>
+          <div class="prod-price"><span class="price-now">46,000원</span></div>
+        </div>
+        <div class="prod-card">
+          <div class="prod-thumb">
+            <img
+              src="https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=400&q=80"
+              alt="조거"
+              loading="lazy" /><span class="prod-badge pb-sale">SALE</span
+            ><button class="prod-wish">♡</button>
+          </div>
+          <div class="prod-name">코튼 조거 팬츠</div>
+          <div class="prod-price">
+            <span class="price-now">35,000원</span
+            ><span class="price-was">48,000원</span
+            ><span class="price-off">-27%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="ft-main">
+        <div class="ft-brand">
+          <span class="ft-logo">DAR<span class="accent">AM</span></span>
+          <p class="ft-about">
+            여성 바지만 전문으로 다루는 다람. 국내 직생산, 합리적인 가격.
+          </p>
+          <div class="ft-biz">
+            상호: 다람 | 대표: 홍길동 | 사업자등록번호: 000-00-00000<br />고객센터:
+            010-0000-0000 (평일 10:00~18:00)
+          </div>
+          <div class="ft-sns">
+            <button class="ft-sns-btn">𝕀</button
+            ><button class="ft-sns-btn">💬</button
+            ><button class="ft-sns-btn">▶</button>
+          </div>
+        </div>
+        <div class="ft-col">
+          <p class="ft-col-title">카테고리</p>
+          <ul>
+            <li><a href="#">슬랙스</a></li>
+            <li><a href="#">데님</a></li>
+            <li><a href="#">와이드팬츠</a></li>
+            <li><a href="#">조거팬츠</a></li>
+            <li><a href="#" style="color: var(--coral)">🔥 세일</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <p class="ft-col-title">고객지원</p>
+          <ul>
+            <li><a href="#">공지사항</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">1:1 문의</a></li>
+            <li><a href="#">교환·반품</a></li>
+            <li><a href="#">배송 조회</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <p class="ft-col-title">브랜드</p>
+          <ul>
+            <li><a href="#">브랜드 소개</a></li>
+            <li><a href="#">채용</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-bottom">
+        <p class="ft-copy">© 2025 Daram. All rights reserved.</p>
+        <div class="ft-links">
+          <a href="#">이용약관</a><a href="#">개인정보처리방침</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // 햄버거
+      const ham = document.getElementById("hdrHam"),
+        drawer = document.getElementById("mobDrawer"),
+        mobClose = document.getElementById("mobClose");
+      const openD = () => {
+        ham.classList.add("open");
+        drawer.classList.add("open");
+        document.body.style.overflow = "hidden";
+      };
+      const closeD = () => {
+        ham.classList.remove("open");
+        drawer.classList.remove("open");
+        document.body.style.overflow = "";
+      };
+      ham.addEventListener("click", () =>
+        drawer.classList.contains("open") ? closeD() : openD(),
+      );
+      mobClose.addEventListener("click", closeD);
+
+      // 헤더 스크롤
+      window.addEventListener(
+        "scroll",
+        () =>
+          document
+            .getElementById("hdr")
+            .classList.toggle("shadow", scrollY > 24),
+        { passive: true },
+      );
+
+      // 갤러리 썸네일
+      document.querySelectorAll(".gthumb").forEach((t) => {
+        t.addEventListener("click", () => {
+          document.getElementById("mainImg").src = t.dataset.src;
+          document
+            .querySelectorAll(".gthumb")
+            .forEach((x) => x.classList.remove("active"));
+          t.classList.add("active");
+        });
+      });
+
+      // 위시리스트
+      document
+        .getElementById("galleryWish")
+        .addEventListener("click", function () {
+          this.classList.toggle("liked");
+          this.textContent = this.classList.contains("liked") ? "♥" : "♡";
+        });
+
+      // 색상
+      document.querySelectorAll(".pd-color").forEach((c) => {
+        c.addEventListener("click", () => {
+          document
+            .querySelectorAll(".pd-color")
+            .forEach((x) => x.classList.remove("active"));
+          c.classList.add("active");
+          document.getElementById("colorName").textContent =
+            "선택됨: " + c.dataset.name;
+        });
+      });
+
+      // 사이즈
+      document.querySelectorAll(".pd-size:not(.soldout)").forEach((s) => {
+        s.addEventListener("click", () => {
+          document
+            .querySelectorAll(".pd-size")
+            .forEach((x) => x.classList.remove("active"));
+          s.classList.add("active");
+        });
+      });
+
+      // 수량 & 총금액
+      const PRICE = 58000;
+      function changeQty(d) {
+        const el = document.getElementById("qtyVal");
+        let v = parseInt(el.value) + d;
+        if (v < 1) v = 1;
+        if (v > 99) v = 99;
+        el.value = v;
+        document.getElementById("totalQty").textContent = v;
+        document.getElementById("totalPrice").textContent =
+          (PRICE * v).toLocaleString() + "원";
+      }
+
+      // 장바구니
+      function addToCart() {
+        const qty = document.getElementById("qtyVal").value;
+        alert(`장바구니에 담겼습니다!\n슬림핏 울 슬랙스 × ${qty}개`);
+        // 실제 구현 시 API 연동
+      }
+
+      // 탭
+      document.querySelectorAll(".pd-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document
+            .querySelectorAll(".pd-tab")
+            .forEach((t) => t.classList.remove("active"));
+          document
+            .querySelectorAll(".tab-panel")
+            .forEach((p) => p.classList.remove("active"));
+          tab.classList.add("active");
+          document
+            .getElementById("panel-" + tab.dataset.panel)
+            .classList.add("active");
+          document
+            .querySelector(".pd-tabs")
+            .scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+
+      // Reveal
+      const io = new IntersectionObserver(
+        (e) => {
+          e.forEach((x) => {
+            if (x.isIntersecting) x.target.classList.add("show");
+          });
+        },
+        { threshold: 0.08 },
+      );
+      document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

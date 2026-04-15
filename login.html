@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>로그인 | DARAM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="common.css" />
+    <style>
+      .auth-wrap {
+        min-height: calc(100vh - 130px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px var(--pad-x);
+      }
+      .auth-box {
+        width: 100%;
+        max-width: 440px;
+        background: var(--white);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-xl);
+        padding: 48px 44px;
+      }
+      .auth-logo {
+        text-align: center;
+        font-size: 24px;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        color: var(--ink);
+        margin-bottom: 6px;
+      }
+      .auth-logo .accent {
+        color: var(--mint);
+      }
+      .auth-subtitle {
+        text-align: center;
+        font-size: 13px;
+        color: var(--ink3);
+        margin-bottom: 32px;
+      }
+      .auth-title {
+        font-size: 22px;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        margin-bottom: 28px;
+      }
+
+      /* Social */
+      .social-btns {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+      .social-btn {
+        height: 48px;
+        width: 100%;
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition:
+          opacity 0.2s,
+          box-shadow 0.2s;
+      }
+      .social-btn:hover {
+        opacity: 0.88;
+      }
+      .btn-kakao {
+        background: #fee500;
+        color: #3c1e1e;
+        border: none;
+      }
+      .btn-naver {
+        background: #03c75a;
+        color: #fff;
+        border: none;
+      }
+      .btn-google {
+        background: #fff;
+        color: var(--ink);
+        border: 1.5px solid var(--border);
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .divider-line {
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+      .divider-text {
+        font-size: 12px;
+        color: var(--ink3);
+        white-space: nowrap;
+      }
+
+      /* Form */
+      .auth-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .auth-links {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        font-size: 12px;
+      }
+      .auth-links label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--ink3);
+        cursor: pointer;
+      }
+      .auth-links a {
+        color: var(--ink3);
+        transition: color 0.15s;
+      }
+      .auth-links a:hover {
+        color: var(--ink);
+      }
+
+      .btn-login {
+        width: 100%;
+        height: 52px;
+        border: none;
+        border-radius: var(--radius-sm);
+        background: var(--mint);
+        color: #fff;
+        font-size: 16px;
+        font-weight: 700;
+        box-shadow: 0 4px 14px rgba(38, 201, 160, 0.3);
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+        margin-bottom: 16px;
+      }
+      .btn-login:hover {
+        background: var(--mint-dk);
+        transform: translateY(-1px);
+      }
+
+      .auth-bottom {
+        text-align: center;
+        font-size: 13px;
+        color: var(--ink3);
+        margin-top: 4px;
+      }
+      .auth-bottom a {
+        color: var(--mint-dk);
+        font-weight: 700;
+      }
+
+      .form-error {
+        font-size: 12px;
+        color: var(--coral);
+        margin-top: 4px;
+        display: none;
+      }
+      .form-error.show {
+        display: block;
+      }
+
+      @media (max-width: 480px) {
+        .auth-box {
+          padding: 36px 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ann-bar">
+      <div class="ann-track">
+        <div class="ann-item">
+          <div class="ann-dot m"></div>
+          <span>신규 가입 시 10% 쿠폰 즉시 지급!</span>
+        </div>
+      </div>
+    </div>
+
+    <header class="hdr" id="hdr">
+      <div class="hdr-wrap">
+        <a href="index.html" class="hdr-logo"
+          >DAR<span class="accent">AM</span></a
+        >
+        <nav class="hdr-nav">
+          <a href="index.html">전체</a><a href="#">슬랙스</a><a href="#">데님</a
+          ><a href="#">와이드</a><a href="#">조거</a
+          ><a href="#" class="sale-link"
+            >세일 <span class="nav-badge">40%↓</span></a
+          >
+        </nav>
+        <div class="hdr-actions">
+          <a href="cart.html"
+            ><button class="hdr-icon">
+              <svg
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                viewBox="0 0 24 24">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 0 1-8 0" /></svg
+              ><span class="hdr-cart-count">2</span>
+            </button></a
+          >
+        </div>
+      </div>
+    </header>
+
+    <div class="auth-wrap">
+      <div class="auth-box">
+        <div class="auth-logo">DAR<span class="accent">AM</span></div>
+        <div class="auth-subtitle">여성 바지 전문 쇼핑몰</div>
+        <h1 class="auth-title">로그인</h1>
+
+        <div class="social-btns">
+          <button class="social-btn btn-kakao">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path
+                d="M9 1.5C4.86 1.5 1.5 4.09 1.5 7.27c0 2.03 1.3 3.82 3.25 4.85l-.83 3.08 3.57-2.36c.48.07.98.1 1.51.1 4.14 0 7.5-2.59 7.5-5.77C16.5 4.09 13.14 1.5 9 1.5z"
+                fill="#3C1E1E" />
+            </svg>
+            카카오로 로그인
+          </button>
+          <button class="social-btn btn-naver">
+            <span
+              style="font-size: 16px; font-weight: 900; font-family: sans-serif"
+              >N</span
+            >
+            네이버로 로그인
+          </button>
+          <button class="social-btn btn-google">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path
+                d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 01-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"
+                fill="#4285F4" />
+              <path
+                d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z"
+                fill="#34A853" />
+              <path
+                d="M3.964 10.71A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"
+                fill="#FBBC05" />
+              <path
+                d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"
+                fill="#EA4335" />
+            </svg>
+            Google로 로그인
+          </button>
+        </div>
+
+        <div class="divider">
+          <div class="divider-line"></div>
+          <span class="divider-text">또는 이메일로 로그인</span>
+          <div class="divider-line"></div>
+        </div>
+
+        <div class="auth-form">
+          <div class="form-group">
+            <label class="form-label" for="email">이메일</label>
+            <input
+              class="form-input"
+              id="email"
+              type="email"
+              placeholder="example@email.com"
+              autocomplete="email" />
+            <div class="form-error" id="emailErr">
+              올바른 이메일을 입력해주세요.
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pw">비밀번호</label>
+            <input
+              class="form-input"
+              id="pw"
+              type="password"
+              placeholder="비밀번호 입력"
+              autocomplete="current-password" />
+            <div class="form-error" id="pwErr">비밀번호를 입력해주세요.</div>
+          </div>
+        </div>
+
+        <div class="auth-links">
+          <label
+            ><input type="checkbox" style="accent-color: var(--mint)" /> 로그인
+            상태 유지</label
+          >
+          <div style="display: flex; gap: 12px">
+            <a href="#">이메일 찾기</a>
+            <a href="#">비밀번호 찾기</a>
+          </div>
+        </div>
+
+        <button class="btn-login" onclick="doLogin()">로그인</button>
+        <div class="auth-bottom">
+          계정이 없으신가요? <a href="join.html">회원가입</a>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="ft-main">
+        <div class="ft-brand">
+          <span class="ft-logo">DAR<span class="accent">AM</span></span>
+          <p class="ft-about">여성 바지만 전문으로.</p>
+          <div class="ft-biz">상호: 다람 | 사업자등록번호: 000-00-00000</div>
+        </div>
+        <div class="ft-col">
+          <p class="ft-col-title">고객지원</p>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">1:1 문의</a></li>
+          </ul>
+        </div>
+        <div class="ft-col">
+          <p class="ft-col-title">브랜드</p>
+          <ul>
+            <li><a href="#">소개</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-bottom">
+        <p class="ft-copy">© 2025 Daram.</p>
+        <div class="ft-links">
+          <a href="#">이용약관</a><a href="#">개인정보처리방침</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      window.addEventListener(
+        "scroll",
+        () =>
+          document
+            .getElementById("hdr")
+            .classList.toggle("shadow", scrollY > 24),
+        { passive: true },
+      );
+
+      function doLogin() {
+        let ok = true;
+        const email = document.getElementById("email").value;
+        const pw = document.getElementById("pw").value;
+        const emailErr = document.getElementById("emailErr");
+        const pwErr = document.getElementById("pwErr");
+
+        if (!email || !email.includes("@")) {
+          document.getElementById("email").classList.add("error");
+          emailErr.classList.add("show");
+          ok = false;
+        } else {
+          document.getElementById("email").classList.remove("error");
+          emailErr.classList.remove("show");
+        }
+        if (!pw) {
+          document.getElementById("pw").classList.add("error");
+          pwErr.classList.add("show");
+          ok = false;
+        } else {
+          document.getElementById("pw").classList.remove("error");
+          pwErr.classList.remove("show");
+        }
+
+        if (ok) {
+          // 실제 구현: API 연동
+          alert("로그인 성공! (데모)");
+          location.href = "index.html";
+        }
+      }
+
+      document.getElementById("pw").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") doLogin();
+      });
+    </script>
+  </body>
+</html>
